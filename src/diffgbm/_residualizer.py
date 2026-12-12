@@ -24,13 +24,13 @@ MIN_RESIDUALIZE_ROWS = 80
 # Inner train/val split used when residualizer early stopping is requested.
 _RESIDUALIZER_INNER_VAL_FRACTION = 0.15
 # Minimum inner-val size below which early stopping is too noisy to trust; the
-# residualizer falls back to the empirically-validated high-capacity config below.
+# residualizer falls back to the default config below.
 _RESIDUALIZER_INNER_VAL_THRESHOLD = 50
 
-# High-capacity residualizer config, empirically the best non-early-stopped variant on
-# real tabular data (variant C in benchmarks/configs/residualizer_sweep.yaml). Used as
-# the fallback when early stopping is requested but the inner-val gate fails.
-_RESIDUALIZER_FALLBACK_PARAMS = {
+# Default residualizer capacity, empirically the best non-early-stopped variant on real
+# tabular data (variant C in benchmarks/configs/residualizer_sweep.yaml). Also replaces
+# user-supplied capacity when early stopping is requested but the inner-val gate fails.
+_RESIDUALIZER_DEFAULT_PARAMS = {
     "n_estimators": 300,
     "learning_rate": 0.05,
     "max_depth": -1,
@@ -320,11 +320,7 @@ class ConditionalResidualizer:
 
     def _model_params(self) -> dict:
         params = {
-            "n_estimators": 100,
-            "learning_rate": 0.05,
-            "max_depth": 6,
-            "num_leaves": 31,
-            "min_child_samples": 20,
+            **_RESIDUALIZER_DEFAULT_PARAMS,
             "subsample": 1.0,
             "subsample_freq": 0,
             "early_stopping_rounds": None,
@@ -344,8 +340,8 @@ class ConditionalResidualizer:
         -------
         effective_extras : dict
             The hyperparameters to use for residualizer fitting. Either the user-supplied
-            extras (possibly with early stopping enabled) or the empirically-validated
-            fallback config when the size gate trips.
+            extras (possibly with early stopping enabled) or the default config when the
+            size gate trips.
         use_inner_es : bool
             True when an inner train/val split should be created for each fold so the
             LightGBM early-stopping callback has a real eval set to monitor.
@@ -363,15 +359,14 @@ class ConditionalResidualizer:
             (
                 f"Residualizer early stopping requested but inner-val size would be "
                 f"{inner_val_size} rows (< threshold {_RESIDUALIZER_INNER_VAL_THRESHOLD}; "
-                f"fold train size={fold_train_size}). Falling back to the empirically-"
-                f"validated high-capacity config "
-                f"(benchmarks/configs/residualizer_sweep.yaml variant C). "
+                f"fold train size={fold_train_size}). Falling back to the default "
+                f"residualizer config without early stopping. "
                 f"Override: increase residualize_k_folds or training data."
             ),
             UserWarning,
             stacklevel=4,
         )
-        fallback = {**requested, **_RESIDUALIZER_FALLBACK_PARAMS}
+        fallback = {**requested, **_RESIDUALIZER_DEFAULT_PARAMS}
         fallback.pop("early_stopping_rounds", None)
         return fallback, False
 

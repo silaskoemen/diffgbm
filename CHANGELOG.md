@@ -4,6 +4,23 @@ All notable changes to this project are documented in this file. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+- **Stronger default residualizer.** The LightGBM models behind `residualize="mean"`
+  and `"mean_scale"` now default to the configuration used for the paper's fixed
+  recipes: `n_estimators=300`, `max_depth=-1`, `num_leaves=63`,
+  `min_child_samples=10` (previously 100, 6, 31 and 20). Default fits take longer and
+  their predictions change. Restore the old behavior with
+  `extra_residualizer_params={"n_estimators": 100, "max_depth": 6, "num_leaves": 31,
+  "min_child_samples": 20}`.
+
+### Fixed
+
+- The README no longer claims that the defaults are the recipe selected on most
+  datasets by the paper's per-dataset tuning; they are a fixed, untuned configuration.
+
 ## 0.1.2
 
 ### Fixed

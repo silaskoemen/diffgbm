@@ -171,6 +171,10 @@ class DiffGBM(BaseTabularDiffusion):
             conditional scale; "off" recovers the published Treeffuser behavior.
         residualize_k_folds : int
             Maximum number of folds used for cross-fitted residualization.
+        extra_residualizer_params : dict
+            LightGBM parameters for the residualizer, merged over its defaults
+            (`n_estimators=300`, `learning_rate=0.05`, `max_depth=-1`, `num_leaves=63`,
+            `min_child_samples=10`, no early stopping).
         seed : int
             Random seed for generating the training data and fitting the model.
         verbose : int

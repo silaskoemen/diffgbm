@@ -96,6 +96,12 @@ variants:
       score_parameterization: noise
       noise_features: raw_time_log_std
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       n_repeats: 30
       n_estimators: 3000
@@ -108,6 +114,12 @@ variants:
       score_parameterization: edm
       noise_features: raw_time_log_std
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       n_repeats: 30
       n_estimators: 3000
@@ -120,6 +132,12 @@ variants:
       score_parameterization: noise
       noise_features: raw_time_log_std
       residualize: mean_scale
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       n_repeats: 30
       n_estimators: 3000
@@ -132,6 +150,12 @@ variants:
       score_parameterization: edm
       noise_features: raw_time_log_std
       residualize: mean_scale
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       n_repeats: 30
       n_estimators: 3000
@@ -144,6 +168,12 @@ variants:
       score_parameterization: edm
       noise_features: raw_time_log_std
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       loss_weighting: min_snr
       min_snr_gamma: 1.0
@@ -158,6 +188,12 @@ variants:
       score_parameterization: edm
       noise_features: raw_time_log_std
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       loss_weighting: min_snr
       min_snr_gamma: 5.0

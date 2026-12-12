@@ -88,9 +88,10 @@ configurations are worth knowing about.
 
 **Accuracy — score-side recipe (the default).** EDM preconditioning, an explicit
 noise-level feature, log-sigma time sampling, and conditional-mean
-residualization, sampled with the Euler SDE. In the paper these axes are tuned
-jointly per dataset ("score-flex"); the defaults are the corner selected on most
-datasets, so `DiffGBM()` needs no arguments to get here.
+residualization, sampled with the Euler SDE. `DiffGBM()` runs this as one fixed,
+untuned configuration. The paper's "score-flex" results instead tune these axes and
+the LightGBM parameters jointly per dataset, and the selected recipe varies between
+datasets, so tune on your own data to reproduce that setup.
 
 ```python
 model = DiffGBM(seed=seed)

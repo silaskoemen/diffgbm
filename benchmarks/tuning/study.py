@@ -22,6 +22,8 @@ from benchmarks.tuning.objective import TuningObjective
 from benchmarks.tuning.search_spaces import SPACES
 from benchmarks.tuning.search_spaces import SearchSpace
 from benchmarks.tuning.splits import DEFAULT_N_FOLDS
+from benchmarks.tuning.splits import SPLIT_POLICIES
+from benchmarks.tuning.splits import SPLIT_POLICY_RANDOM
 from benchmarks.tuning.splits import build_splits
 
 DEFAULT_N_TRIALS = 25
@@ -50,9 +52,18 @@ class Protocol:
     n_folds: int
     n_samples: int
     space_fingerprint: str
+    split_policy: str = SPLIT_POLICY_RANDOM
 
     def fingerprint(self) -> str:
-        return hashlib.sha256(json.dumps(asdict(self), sort_keys=True).encode()).hexdigest()[:16]
+        payload = asdict(self)
+        # `split_policy` post-dates every study on disk. Dropping it from the payload
+        # at its default keeps those fingerprints exactly as they were fingerprinted,
+        # so existing studies still resume; a non-default policy changes the
+        # fingerprint, which is what we want -- a grouped study must never share
+        # trials with a random-split one.
+        if payload.get("split_policy") == SPLIT_POLICY_RANDOM:
+            payload.pop("split_policy")
+        return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]
 
 
 def _space_fingerprint(space: SearchSpace) -> str:
@@ -98,6 +109,7 @@ def run_study(
     results_dir: Path = DEFAULT_RESULTS_DIR,
     configs_dir: Path = DEFAULT_CONFIGS_DIR,
     x_dim: int = 3,
+    split_policy: str = SPLIT_POLICY_RANDOM,
 ) -> dict[str, Any]:
     """Run an Optuna study targeting `n_trials` finite trials. Each trial fits on
     fold 0's train indices and scores CRPS on fold 0's val indices.
@@ -126,6 +138,7 @@ def run_study(
         n_folds=n_folds,
         n_samples=n_samples,
         space_fingerprint=_space_fingerprint(space),
+        split_policy=split_policy,
     )
     fingerprint = protocol.fingerprint()
 
@@ -134,11 +147,20 @@ def run_study(
     bundle = make_dataset(name=dataset_name, n_train=n_train, n_test=n_test, seed=master_seed, x_dim=x_dim)
     X = np.concatenate([bundle.X_train, bundle.X_test], axis=0)
     y = np.concatenate([bundle.y_train, bundle.y_test], axis=0)
-    splits = build_splits(X, y, master_seed=master_seed, n_folds=n_folds, name=dataset_name)
+    splits = build_splits(
+        X,
+        y,
+        master_seed=master_seed,
+        n_folds=n_folds,
+        name=dataset_name,
+        groups=bundle.groups,
+        split_policy=split_policy,
+    )
     bound.info(
-        "Splits: n_total={}, K={}, tuning_train={}, tuning_val={}, eval_folds={}",
+        "Splits: n_total={}, K={}, policy={}, tuning_train={}, tuning_val={}, eval_folds={}",
         X.shape[0],
         n_folds,
+        split_policy,
         splits.tuning.train_idx.size,
         splits.tuning.val_idx.size,
         n_folds - 1,
@@ -264,6 +286,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--max-attempts", type=int, default=None, help="Cap on total trials including failures")
     parser.add_argument("--n-samples", type=int, default=TUNING_N_SAMPLES_DEFAULT)
     parser.add_argument("--protocol-version", default=DEFAULT_PROTOCOL_VERSION)
+    parser.add_argument(
+        "--split-policy",
+        default=SPLIT_POLICY_RANDOM,
+        choices=list(SPLIT_POLICIES),
+        help="'grouped' keeps each group (e.g. a CT patient) inside a single fold.",
+    )
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--configs-dir", type=Path, default=DEFAULT_CONFIGS_DIR)
     args = parser.parse_args(argv)
@@ -284,6 +312,7 @@ def main(argv: list[str] | None = None) -> None:
         results_dir=args.results_dir,
         configs_dir=args.configs_dir,
         x_dim=args.x_dim,
+        split_policy=args.split_policy,
     )
 
 

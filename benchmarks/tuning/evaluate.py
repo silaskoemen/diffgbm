@@ -22,6 +22,7 @@ from benchmarks.per_point import per_point_path
 from benchmarks.per_point import save_per_point
 from benchmarks.tuning.objective import resolve_n_parallel
 from benchmarks.tuning.search_spaces import SPACES
+from benchmarks.tuning.splits import SPLIT_POLICY_RANDOM
 from benchmarks.tuning.splits import build_splits
 from benchmarks.tuning.study import _space_fingerprint
 from benchmarks.variants import Variant
@@ -68,17 +69,22 @@ def evaluate_tuned_yaml(
     )
     X = np.concatenate([bundle.X_train, bundle.X_test], axis=0)
     y = np.concatenate([bundle.y_train, bundle.y_test], axis=0)
+    # Older tuned YAMLs predate the field and are random-split by construction.
+    split_policy = protocol.get("split_policy", SPLIT_POLICY_RANDOM)
     splits = build_splits(
         X,
         y,
         master_seed=protocol["master_seed"],
         n_folds=protocol["n_folds"],
         name=dataset_name,
+        groups=bundle.groups,
+        split_policy=split_policy,
     )
     bound.info(
-        "Splits rebuilt: n_total={}, K={}, eval_folds={}",
+        "Splits rebuilt: n_total={}, K={}, policy={}, eval_folds={}",
         X.shape[0],
         protocol["n_folds"],
+        split_policy,
         protocol["n_folds"] - 1,
     )
 

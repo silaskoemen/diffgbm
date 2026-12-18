@@ -7,7 +7,6 @@ import json
 import math
 import sys
 from dataclasses import asdict
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +18,7 @@ from loguru import logger
 from benchmarks.datasets import make_dataset
 from benchmarks.tuning.objective import TUNING_N_SAMPLES_DEFAULT
 from benchmarks.tuning.objective import TuningObjective
+from benchmarks.tuning.protocol import Protocol
 from benchmarks.tuning.search_spaces import SPACES
 from benchmarks.tuning.search_spaces import SearchSpace
 from benchmarks.tuning.splits import DEFAULT_N_FOLDS
@@ -32,38 +32,6 @@ DEFAULT_RESULTS_DIR = Path("benchmarks/results/tuning")
 DEFAULT_CONFIGS_DIR = Path("benchmarks/configs/tuned")
 DEFAULT_MAX_ATTEMPTS_MULTIPLIER = 2
 DEFAULT_PROTOCOL_VERSION = "tune-fold0-eval-folds1-5-v1"
-
-
-@dataclass(frozen=True)
-class Protocol:
-    """Identity of a (dataset, search space, split policy) study.
-
-    Two studies with different protocols MUST NOT share trials. The fingerprint
-    is stored as an Optuna user_attr; mismatches on resume raise.
-    """
-
-    dataset: str
-    space_name: str
-    protocol_version: str
-    n_train: int
-    n_test: int
-    x_dim: int
-    master_seed: int
-    n_folds: int
-    n_samples: int
-    space_fingerprint: str
-    split_policy: str = SPLIT_POLICY_RANDOM
-
-    def fingerprint(self) -> str:
-        payload = asdict(self)
-        # `split_policy` post-dates every study on disk. Dropping it from the payload
-        # at its default keeps those fingerprints exactly as they were fingerprinted,
-        # so existing studies still resume; a non-default policy changes the
-        # fingerprint, which is what we want -- a grouped study must never share
-        # trials with a random-split one.
-        if payload.get("split_policy") == SPLIT_POLICY_RANDOM:
-            payload.pop("split_policy")
-        return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]
 
 
 def _space_fingerprint(space: SearchSpace) -> str:

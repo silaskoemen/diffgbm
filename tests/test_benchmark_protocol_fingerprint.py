@@ -12,9 +12,9 @@ from pathlib import Path
 
 import pytest
 import yaml
+from benchmarks.tuning.protocol import Protocol
 from benchmarks.tuning.splits import SPLIT_POLICY_GROUPED
 from benchmarks.tuning.splits import SPLIT_POLICY_RANDOM
-from benchmarks.tuning.study import Protocol
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BEST_PARAMS = REPO_ROOT / "benchmarks/results/tuning/best_params"

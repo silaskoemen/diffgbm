@@ -47,6 +47,12 @@ variants:
       score_parameterization: edm
       noise_features: raw_time_log_std
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       t_sampling: uniform
       n_repeats: 30
@@ -61,6 +67,12 @@ variants:
       score_parameterization: edm
       noise_features: raw_time_log_std
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       t_sampling: log_sigma_normal
       log_sigma_p_mean: -1.2
@@ -77,6 +89,12 @@ variants:
       score_parameterization: edm
       noise_features: raw_time_log_std
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       t_sampling: log_sigma_normal
       log_sigma_p_mean: -1.2
@@ -93,6 +111,12 @@ variants:
       score_parameterization: edm
       noise_features: raw_time_log_std
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       t_sampling: log_sigma_normal
       log_sigma_p_mean: -0.5
@@ -109,6 +133,12 @@ variants:
       score_parameterization: edm
       noise_features: raw_time_log_std
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       t_sampling: log_sigma_normal
       log_sigma_p_mean: -2.0

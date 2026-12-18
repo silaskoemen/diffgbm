@@ -3,6 +3,10 @@
 Reads `benchmarks/results/tuning/eval/*.jsonl` and writes rank, winner,
 standard-error, size-group, calibration, and rank-test summaries for the paper.
 
+Every aggregate here runs over the suite defined in `benchmarks.suite`.
+`ct_slices` is not in it: its rows are patient-grouped, so it is summarized on
+its own from a grouped-split evaluation directory and feeds no aggregate.
+
 Usage:
     python -m benchmarks.scripts.summarize_robustness
 """
@@ -19,41 +23,22 @@ from scipy.stats import rankdata
 from scipy.stats import studentized_range
 from scipy.stats import wilcoxon
 
+from benchmarks.suite import CASE_STUDY_DATASET
+from benchmarks.suite import DISPLAY
+from benchmarks.suite import FM
+from benchmarks.suite import HEADLINE_SPACES as TREEFFUSER_SPACES
+from benchmarks.suite import PUBLISHED
+from benchmarks.suite import SCORE_FLEX_SDE
+from benchmarks.suite import SPACES
+from benchmarks.suite import SUITE
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 INPUT_DIR = REPO_ROOT / "benchmarks/results/tuning/eval"
+CASE_STUDY_DIR = REPO_ROOT / "benchmarks/results/ct_slices_case_study/eval"
 OUTPUT_PATH = REPO_ROOT / "benchmarks/results/selected/robustness_summary.md"
 
-SPACES = [
-    "treeffuser_published",
-    "treeffuser_score_flex_sde",
-    "treeffuser_fm",
-    "qreg_lightgbm",
-    "catboost_uncertainty",
-    "ngboost",
-    "deep_ensemble",
-    "ibug",
-    "card",
-]
-
-TREEFFUSER_SPACES = [
-    "treeffuser_published",
-    "treeffuser_score_flex_sde",
-    "treeffuser_fm",
-]
-
-DISPLAY = {
-    "treeffuser_published": "Treeffuser (published)",
-    "treeffuser_score_flex_sde": "DiffGBM (score-flex)",
-    "treeffuser_score_plus": "DiffGBM-score+",
-    "treeffuser_score_flex": "DiffGBM-score-flex-ODE",
-    "treeffuser_fm": "DiffGBM-FM",
-    "qreg_lightgbm": "QReg-LightGBM",
-    "catboost_uncertainty": "CatBoost-unc.",
-    "ngboost": "NGBoost",
-    "deep_ensemble": "Deep ensemble",
-    "ibug": "iBUG",
-    "card": "CARD-style diffusion",
-}
+# The grouped-split case study reports these four rows only.
+CASE_STUDY_SPACES = [PUBLISHED, SCORE_FLEX_SDE, FM, "deep_ensemble"]
 
 METRICS = [
     "crps",
@@ -78,12 +63,20 @@ def load_rows(input_dir: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def case_study_rows(case_study_dir: Path) -> list[dict[str, Any]]:
+    """Fold-level rows from the grouped-split case study; empty until it has run."""
+    if not case_study_dir.exists():
+        return []
+    return [row for row in load_rows(case_study_dir) if row["dataset"] == CASE_STUDY_DATASET]
+
+
 def dataset_means(rows: list[dict[str, Any]]) -> tuple[list[str], dict[tuple[str, str], dict[str, float]]]:
     buckets: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
-        buckets[(row["dataset"], row["space"])].append(row)
+        if row["dataset"] in SUITE and row["space"] in SPACES:
+            buckets[(row["dataset"], row["space"])].append(row)
 
-    datasets = sorted({dataset for dataset, _ in buckets})
+    datasets = list(SUITE)
     expected = {(dataset, space) for dataset in datasets for space in SPACES}
     missing = sorted(expected - set(buckets))
     incomplete = sorted((key, len(value)) for key, value in buckets.items() if len(value) != 5)
@@ -252,9 +245,9 @@ def wilcoxon_rows(
     datasets: list[str], means: dict[tuple[str, str], dict[str, float]]
 ) -> list[dict[str, float | str | int]]:
     pairs = [
-        ("score-flex vs published", "treeffuser_score_flex_sde", "treeffuser_published", "less"),
-        ("FM vs published", "treeffuser_fm", "treeffuser_published", "less"),
-        ("score-flex vs FM", "treeffuser_score_flex_sde", "treeffuser_fm", "two-sided"),
+        ("score-flex vs published", SCORE_FLEX_SDE, PUBLISHED, "less"),
+        ("FM vs published", FM, PUBLISHED, "less"),
+        ("score-flex vs FM", SCORE_FLEX_SDE, FM, "two-sided"),
     ]
     rows = []
     for label, left, right, alternative in pairs:
@@ -276,10 +269,108 @@ def wilcoxon_rows(
     return rows
 
 
+def interpretation_notes(
+    datasets: list[str],
+    aggregate: list[dict[str, Any]],
+    ranks: list[dict[str, Any]],
+    winners: list[dict[str, Any]],
+    groups: list[dict[str, Any]],
+) -> list[str]:
+    """Notes read off the tables above, so they cannot drift from the numbers."""
+    best_rank = ranks[0]
+    by_rel_crps = sorted(aggregate, key=lambda row: float(row["rel_crps"]))
+    leader, runner_up = by_rel_crps[0], by_rel_crps[1]
+    gap = float(runner_up["rel_crps"]) - float(leader["rel_crps"])
+
+    win_counts: dict[str, int] = defaultdict(int)
+    for row in winners:
+        win_counts[str(row["raw_winner"])] += 1
+    winner_summary = ", ".join(
+        f"{DISPLAY[space]} {count}" for space, count in sorted(win_counts.items(), key=lambda item: (-item[1], item[0]))
+    )
+
+    best_pit = max(aggregate, key=lambda row: float(row["pit_pass"]))
+    best_ce95 = min(aggregate, key=lambda row: float(row["ce95"]))
+
+    group_lines = []
+    for group in ("small", "medium", "large"):
+        members = [row for row in groups if row["group"] == group]
+        if not members or int(members[0]["n_datasets"]) == 0:
+            continue
+        best = min(members, key=lambda row: float(row["rel_crps"]))
+        group_lines.append(
+            f"{group} (n={members[0]['n_datasets']}): {DISPLAY[str(best['space'])]} "
+            f"at rel-CRPS {float(best['rel_crps']):.3f}"
+        )
+
+    return [
+        "",
+        "## Interpretation notes",
+        "",
+        f"- Suite: {len(datasets)} datasets, {len(SPACES)} displayed families.",
+        f"- Best mean CRPS rank: {DISPLAY[str(best_rank['space'])]} at " f"{float(best_rank['crps_rank']):.2f}.",
+        f"- Best cross-dataset rel-CRPS: {DISPLAY[str(leader['space'])]} at "
+        f"{float(leader['rel_crps']):.3f}, ahead of {DISPLAY[str(runner_up['space'])]} by "
+        f"{gap:.3f}, against a dataset standard error of "
+        f"{float(leader['rel_crps_se']):.3f}.",
+        f"- Raw-CRPS winners: {winner_summary}.",
+        f"- Best PIT pass rate: {DISPLAY[str(best_pit['space'])]} at "
+        f"{float(best_pit['pit_pass']):.2f}; lowest |cE|@95: "
+        f"{DISPLAY[str(best_ce95['space'])]} at {float(best_ce95['ce95']):.3f}.",
+        f"- By size group, leading rel-CRPS: {'; '.join(group_lines)}.",
+        f"- Friedman/Nemenyi is a rank robustness check; at {len(datasets)} datasets it is "
+        "supporting context, not a headline significance claim. Effect sizes and intervals "
+        "for the headline and competitor comparisons are in `bootstrap_ci.md`.",
+    ]
+
+
+def render_case_study(rows: list[dict[str, Any]]) -> list[str]:
+    """Grouped-split case study, reported on its own and never pooled."""
+    lines = ["", f"## `{CASE_STUDY_DATASET}` grouped-split case study", ""]
+    if not rows:
+        lines.append(
+            f"Not available: no evaluation under "
+            f"`{CASE_STUDY_DIR.relative_to(REPO_ROOT)}`. The random-split "
+            f"`{CASE_STUDY_DATASET}` rows in the main evaluation directory split patients "
+            "across the train/test boundary and are deliberately not reported here."
+        )
+        return lines
+
+    buckets: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        buckets[row["space"]].append(row)
+
+    lines.extend(
+        [
+            "Patient-grouped splits: no patient contributes slices to both the training and "
+            "the test side of a fold. Feeds no aggregate in this file.",
+            "",
+            "| Model | folds | CRPS | fold SD | CRPSS | \\|cE\\|@95 |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for space in CASE_STUDY_SPACES:
+        fold_rows = buckets.get(space)
+        if not fold_rows:
+            continue
+        crps = [row["crps"] for row in fold_rows]
+        lines.append(
+            f"| {DISPLAY[space]} | {len(fold_rows)} | {mean(crps):.4f} | "
+            f"{float(np.std(crps, ddof=1)) if len(crps) > 1 else float('nan'):.4f} | "
+            f"{mean([row['crps_skill_score'] for row in fold_rows]):.3f} | "
+            f"{mean([row['interval_95_abs_coverage_error'] for row in fold_rows]):.3f} |"
+        )
+    missing = [space for space in CASE_STUDY_SPACES if space not in buckets]
+    if missing:
+        lines.extend(["", f"Rows not yet run: {', '.join(DISPLAY[s] for s in missing)}."])
+    return lines
+
+
 def render_markdown(
     datasets: list[str],
     means: dict[tuple[str, str], dict[str, float]],
     rows: list[dict[str, Any]],
+    case_study: list[dict[str, Any]],
 ) -> str:
     aggregate = aggregate_rows(datasets, means)
     ranks = rank_rows(datasets, means)
@@ -402,28 +493,20 @@ def render_markdown(
             f"{row['crpss']:.3f} | {row['rel_crps']:.3f} |"
         )
 
-    lines.extend(
-        [
-            "",
-            "## Interpretation notes",
-            "",
-            "- DiffGBM (score-flex) leads mean CRPS rank and takes the plurality of raw-CRPS wins; the remaining per-dataset winners are DiffGBM-FM and the deep ensemble.",
-            "- The DiffGBM rows lead the cross-dataset CRPSS/rel-CRPS aggregate, but the dataset standard errors are large relative to the small aggregate gaps.",
-            "- DiffGBM-FM is the most robust calibration row by PIT pass rate and interval coverage error; DiffGBM (score-flex) is strongest on mean CRPS rank and rel-CRPS.",
-            "- The size split shows DiffGBM (score-flex) leading every size group on CRPSS/rel-CRPS, most decisively on the large group; DiffGBM-FM is competitive on small/medium but weak on large.",
-            "- Friedman/Nemenyi is useful as a rank robustness check, but with eleven datasets it should be treated as supporting context rather than a headline significance claim.",
-        ]
-    )
+    lines.extend(interpretation_notes(datasets, aggregate, ranks, winners, groups))
+    lines.extend(render_case_study(case_study))
     return "\n".join(lines) + "\n"
 
 
 def main() -> None:
     rows = load_rows(INPUT_DIR)
     datasets, means = dataset_means(rows)
+    case_study = case_study_rows(CASE_STUDY_DIR)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(render_markdown(datasets, means, rows))
+    OUTPUT_PATH.write_text(render_markdown(datasets, means, rows, case_study))
     print(f"Wrote {OUTPUT_PATH.relative_to(REPO_ROOT)}")
     print(f"Rows: {len(rows)}; datasets: {len(datasets)}; families: {len(SPACES)}")
+    print(f"Case study ({CASE_STUDY_DATASET}): {len(case_study)} fold rows")
 
 
 if __name__ == "__main__":

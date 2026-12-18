@@ -1,0 +1,3265 @@
+{
+  "generated_at": "2026-09-17T23:22:07.370274+00:00",
+  "alpha": 0.05,
+  "n_boot_aggregate": 10000,
+  "n_boot_per_dataset": 2000,
+  "seed": 0,
+  "datasets": [
+    "california_housing",
+    "concrete",
+    "diabetes",
+    "energy",
+    "kin8nm",
+    "naval",
+    "power_plant",
+    "protein",
+    "wine",
+    "yacht"
+  ],
+  "aggregate": [
+    {
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_datasets": 10,
+      "n_wins_a": 10,
+      "n_wins_b": 0,
+      "absolute": {
+        "point": -0.2909494239266751,
+        "ci_low": -1.0777860863466657,
+        "ci_high": -0.06887251018502268,
+        "bias_correction": -0.18019434220473382,
+        "acceleration": -0.12994105324529964
+      },
+      "relative": {
+        "point": -0.11064092946109134,
+        "ci_low": -0.14681789975984202,
+        "ci_high": -0.08202286026283381,
+        "bias_correction": -0.018926173305417356,
+        "acceleration": -0.025313580506368803
+      },
+      "per_dataset_difference": {
+        "california_housing": -0.009867023244803819,
+        "concrete": -0.44244519537945326,
+        "diabetes": -2.0597662908599688,
+        "energy": -0.03759304184199588,
+        "kin8nm": -0.009150177076586094,
+        "naval": -3.415274395578182e-05,
+        "power_plant": -0.1547422434266894,
+        "protein": -0.13587402785237845,
+        "wine": -0.01639301914529201,
+        "yacht": -0.0436290676956278
+      }
+    },
+    {
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_datasets": 10,
+      "n_wins_a": 6,
+      "n_wins_b": 4,
+      "absolute": {
+        "point": -0.21748659161434886,
+        "ci_low": -0.7424085881323536,
+        "ci_high": -0.03939827685308536,
+        "bias_correction": -0.15984903033780784,
+        "acceleration": -0.11262437139782695
+      },
+      "relative": {
+        "point": -0.032171428727736484,
+        "ci_low": -0.13729820123248088,
+        "ci_high": 0.09954056996607763,
+        "bias_correction": 0.026197261676361844,
+        "acceleration": 0.020542117648458376
+      },
+      "per_dataset_difference": {
+        "california_housing": 0.0048021971834615595,
+        "concrete": -0.530177787182335,
+        "diabetes": -1.4912405303591925,
+        "energy": -0.02253400171334946,
+        "kin8nm": -0.006550785043668142,
+        "naval": 6.149378757017881e-05,
+        "power_plant": -0.06357085930212092,
+        "protein": 0.07974613667930419,
+        "wine": 0.02314707884187217,
+        "yacht": -0.16854885903503092
+      }
+    },
+    {
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_datasets": 10,
+      "n_wins_a": 8,
+      "n_wins_b": 2,
+      "absolute": {
+        "point": -0.07346283231232625,
+        "ci_low": -0.26276255193505665,
+        "ci_high": 0.007256727747199627,
+        "bias_correction": -0.09766287001317421,
+        "acceleration": -0.08960505875445922
+      },
+      "relative": {
+        "point": -0.04442508251883893,
+        "ci_low": -0.1463238173213307,
+        "ci_high": 0.11138018154919549,
+        "bias_correction": 0.06773071300425916,
+        "acceleration": 0.04031224435259482
+      },
+      "per_dataset_difference": {
+        "california_housing": -0.014669220428265378,
+        "concrete": 0.08773259180288173,
+        "diabetes": -0.5685257605007763,
+        "energy": -0.015059040128646423,
+        "kin8nm": -0.002599392032917952,
+        "naval": -9.564653152596063e-05,
+        "power_plant": -0.09117138412456849,
+        "protein": -0.21562016453168265,
+        "wine": -0.03954009798716418,
+        "yacht": 0.12491979133940312
+      }
+    },
+    {
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_datasets": 10,
+      "n_wins_a": 8,
+      "n_wins_b": 2,
+      "absolute": {
+        "point": 0.01676119732652035,
+        "ci_low": -0.16969865375701434,
+        "ci_high": 0.41929155757564474,
+        "bias_correction": 0.10749032548488584,
+        "acceleration": 0.071448364764763
+      },
+      "relative": {
+        "point": -0.17234130726934796,
+        "ci_low": -0.351529326001343,
+        "ci_high": -0.06883027071791376,
+        "bias_correction": -0.060195411728956635,
+        "acceleration": -0.06623299376919337
+      },
+      "per_dataset_difference": {
+        "california_housing": -0.01832633555087107,
+        "concrete": 0.0633976179824125,
+        "diabetes": 1.1253703500158068,
+        "energy": -0.03765642825394744,
+        "kin8nm": -0.006450762638984496,
+        "naval": -0.00014861552893796905,
+        "power_plant": -0.11552260177666152,
+        "protein": -0.11464155704174206,
+        "wine": -0.04146580789323556,
+        "yacht": -0.6869438860486354
+      }
+    },
+    {
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_datasets": 10,
+      "n_wins_a": 7,
+      "n_wins_b": 3,
+      "absolute": {
+        "point": 0.20568008508421295,
+        "ci_low": -0.06617951756366047,
+        "ci_high": 1.2033990414843976,
+        "bias_correction": 0.11417382604385577,
+        "acceleration": 0.13518716132275707
+      },
+      "relative": {
+        "point": -0.10072185451513563,
+        "ci_low": -0.19601327243162683,
+        "ci_high": -0.002633530074167606,
+        "bias_correction": 0.010026681100274765,
+        "acceleration": 0.005224825941472235
+      },
+      "per_dataset_difference": {
+        "california_housing": -0.031711657633890916,
+        "concrete": -0.2760468930085205,
+        "diabetes": 2.4373043356685535,
+        "energy": -0.06994834903463187,
+        "kin8nm": -0.020086272434758204,
+        "naval": -6.99712927537941e-05,
+        "power_plant": -0.12369752171966142,
+        "protein": 0.16870171807633394,
+        "wine": 0.03127945363831619,
+        "yacht": -0.05892399141685756
+      }
+    },
+    {
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_datasets": 10,
+      "n_wins_a": 9,
+      "n_wins_b": 1,
+      "absolute": {
+        "point": -0.008993913066219134,
+        "ci_low": -0.2062411371514419,
+        "ci_high": 0.539367603364027,
+        "bias_correction": 0.11657102480628334,
+        "acceleration": 0.11244796176595818
+      },
+      "relative": {
+        "point": -0.2252243820859011,
+        "ci_low": -0.3561766162281376,
+        "ci_high": -0.14421134120252752,
+        "bias_correction": -0.050530054450999375,
+        "acceleration": -0.0481173626091842
+      },
+      "per_dataset_difference": {
+        "california_housing": -0.04648507266671739,
+        "concrete": -0.28780868564278883,
+        "diabetes": 1.4045251712847318,
+        "energy": -0.10649960568105782,
+        "kin8nm": -0.013801587798234247,
+        "naval": -0.00020778083385265632,
+        "power_plant": -0.46026307462196026,
+        "protein": -0.4323725761553878,
+        "wine": -0.0937396330069501,
+        "yacht": -0.05328628553997389
+      }
+    },
+    {
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_datasets": 10,
+      "n_wins_a": 9,
+      "n_wins_b": 1,
+      "absolute": {
+        "point": -0.4470964913841414,
+        "ci_low": -1.5828033273748854,
+        "ci_high": -0.10125093160858321,
+        "bias_correction": -0.13273874487280127,
+        "acceleration": -0.1264763216647916
+      },
+      "relative": {
+        "point": -0.26694510470576144,
+        "ci_low": -0.43249118318544444,
+        "ci_high": -0.11719735515226944,
+        "bias_correction": 0.0002506628300880075,
+        "acceleration": -0.015082013734230203
+      },
+      "per_dataset_difference": {
+        "california_housing": -0.05200190450463876,
+        "concrete": -0.37542268910545973,
+        "diabetes": -0.12131574037113069,
+        "energy": -0.030008715092652544,
+        "kin8nm": -0.03721264236474231,
+        "naval": -0.0002795630963584709,
+        "power_plant": -3.0864141107109937,
+        "protein": -0.7270942338527067,
+        "wine": -0.09489381823424564,
+        "yacht": 0.053678503491513596
+      }
+    },
+    {
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_datasets": 10,
+      "n_wins_a": 8,
+      "n_wins_b": 2,
+      "absolute": {
+        "point": 0.01917583576623576,
+        "ci_low": -0.35148940539744616,
+        "ci_high": 1.0684380648162102,
+        "bias_correction": 0.10522156413190162,
+        "acceleration": 0.1193971915668161
+      },
+      "relative": {
+        "point": -0.21618378426671853,
+        "ci_low": -0.37977776866418983,
+        "ci_high": 0.02623412173484302,
+        "bias_correction": 0.03923879939408884,
+        "acceleration": 0.04731815939003042
+      },
+      "per_dataset_difference": {
+        "california_housing": -0.045149346552411235,
+        "concrete": -0.8433949946465389,
+        "diabetes": 2.726607126087792,
+        "energy": -0.4276154284930595,
+        "kin8nm": 0.01936911846039365,
+        "naval": -0.00015565358264282467,
+        "power_plant": -0.5906067770495838,
+        "protein": -0.27762778768102514,
+        "wine": -0.08553376493004788,
+        "yacht": -0.28413413395051906
+      }
+    },
+    {
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_datasets": 10,
+      "n_wins_a": 9,
+      "n_wins_b": 1,
+      "absolute": {
+        "point": -0.13331397006374054,
+        "ci_low": -0.3496345443295286,
+        "ci_high": -0.04085273392753898,
+        "bias_correction": -0.09917414870033726,
+        "acceleration": -0.08996816902107903
+      },
+      "relative": {
+        "point": -0.22107800791408333,
+        "ci_low": -0.3737418328158127,
+        "ci_high": -0.14113660083057736,
+        "bias_correction": -0.0709971798277004,
+        "acceleration": -0.0697715723147439
+      },
+      "per_dataset_difference": {
+        "california_housing": -0.031479360274842494,
+        "concrete": -0.7110686382577436,
+        "diabetes": 0.11686322624307621,
+        "energy": -0.12709546277412126,
+        "kin8nm": -0.01585081228125937,
+        "naval": -0.00024216284619020892,
+        "power_plant": -0.29027670013876095,
+        "protein": -0.135801891590001,
+        "wine": -0.04456100911107569,
+        "yacht": -0.09362688960648713
+      }
+    },
+    {
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_datasets": 10,
+      "n_wins_a": 9,
+      "n_wins_b": 1,
+      "absolute": {
+        "point": -0.5729343451253701,
+        "ci_low": -1.4495851231137036,
+        "ci_high": -0.22643898473030868,
+        "bias_correction": -0.12528238125820657,
+        "acceleration": -0.10061113356448187
+      },
+      "relative": {
+        "point": -0.21438248734565407,
+        "ci_low": -0.3493199821099477,
+        "ci_high": -0.01974600971142085,
+        "bias_correction": 0.04137116513242757,
+        "acceleration": 0.039496503188913436
+      },
+      "per_dataset_difference": {
+        "california_housing": -0.05487872651028308,
+        "concrete": -1.0966626691144636,
+        "diabetes": -2.8517255995895923,
+        "energy": -0.17905941562332162,
+        "kin8nm": 0.01592916299576444,
+        "naval": -2.5826198404405704e-05,
+        "power_plant": -0.5948523595654793,
+        "protein": -0.13683103414905862,
+        "wine": -0.09785034197875958,
+        "yacht": -0.7333866415201034
+      }
+    }
+  ],
+  "per_dataset": [
+    {
+      "dataset": "california_housing",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_points": 17200,
+      "absolute": {
+        "point": -0.009867023250919232,
+        "ci_low": -0.010864941748800618,
+        "ci_high": -0.00887079423783534,
+        "bias_correction": -0.03133798202142662,
+        "acceleration": 0.001167456371453715
+      },
+      "relative": {
+        "point": -0.04926077418972413,
+        "ci_low": -0.05431456552012345,
+        "ci_high": -0.04409553232598422,
+        "bias_correction": -0.02883021851774051,
+        "acceleration": 0.002407606516400232
+      }
+    },
+    {
+      "dataset": "concrete",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_points": 858,
+      "absolute": {
+        "point": -0.4424451908772773,
+        "ci_low": -0.5341261346978889,
+        "ci_high": -0.3317134780149139,
+        "bias_correction": 0.04889873121265639,
+        "acceleration": 0.0033096892110547156
+      },
+      "relative": {
+        "point": -0.1631046390374312,
+        "ci_low": -0.19574643016288631,
+        "ci_high": -0.12387471559614215,
+        "bias_correction": 0.017547298372150792,
+        "acceleration": 0.009408952903984535
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_points": 368,
+      "absolute": {
+        "point": -2.0597662126695866,
+        "ci_low": -3.301659893150766,
+        "ci_high": -0.7354748069554005,
+        "bias_correction": 0.033845942621651186,
+        "acceleration": 0.007214300411637758
+      },
+      "relative": {
+        "point": -0.05715702873392559,
+        "ci_low": -0.09255731244203236,
+        "ci_high": -0.02079837139701965,
+        "bias_correction": 0.016293804724859116,
+        "acceleration": 0.009173213549834892
+      }
+    },
+    {
+      "dataset": "energy",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_points": 640,
+      "absolute": {
+        "point": -0.03759304203558714,
+        "ci_low": -0.049318488084858114,
+        "ci_high": -0.026759665543533147,
+        "bias_correction": -0.03510000177270885,
+        "acceleration": -0.009451710305674743
+      },
+      "relative": {
+        "point": -0.1590537105655118,
+        "ci_low": -0.20047926100148392,
+        "ci_high": -0.11464153788222364,
+        "bias_correction": -0.0037599512711459344,
+        "acceleration": -0.004173011270122843
+      }
+    },
+    {
+      "dataset": "kin8nm",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_points": 6826,
+      "absolute": {
+        "point": -0.009150177026818487,
+        "ci_low": -0.009832519645613892,
+        "ci_high": -0.008514561026936755,
+        "bias_correction": -0.0363541161267396,
+        "acceleration": -9.702635649522687e-05
+      },
+      "relative": {
+        "point": -0.14034927603754446,
+        "ci_low": -0.15005556111448495,
+        "ci_high": -0.13104316995767534,
+        "bias_correction": -0.02883021851774051,
+        "acceleration": 0.001422579528701148
+      }
+    },
+    {
+      "dataset": "naval",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_points": 9945,
+      "absolute": {
+        "point": -3.4152744050993446e-05,
+        "ci_low": -3.679209576259316e-05,
+        "ci_high": -3.154794388038037e-05,
+        "bias_correction": 0.02757640573939172,
+        "acceleration": -0.003221408393536114
+      },
+      "relative": {
+        "point": -0.20951325038957427,
+        "ci_low": -0.22461313113329728,
+        "ci_high": -0.19396135090529285,
+        "bias_correction": 0.0,
+        "acceleration": 0.006230527310482994
+      }
+    },
+    {
+      "dataset": "power_plant",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_points": 7973,
+      "absolute": {
+        "point": -0.15474224385944124,
+        "ci_low": -0.16654687679190247,
+        "ci_high": -0.14214711201181185,
+        "bias_correction": -0.016293804724859254,
+        "acceleration": 0.000464932004212661
+      },
+      "relative": {
+        "point": -0.09496139970547636,
+        "ci_low": -0.10251243304127476,
+        "ci_high": -0.08684725271367505,
+        "bias_correction": -0.006266611701750474,
+        "acceleration": 0.002526449887081676
+      }
+    },
+    {
+      "dataset": "protein",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_points": 38108,
+      "absolute": {
+        "point": -0.13587402787784542,
+        "ci_low": -0.14338088177245828,
+        "ci_high": -0.1281295161405178,
+        "bias_correction": 0.02256156839022472,
+        "acceleration": -0.00037194012389162674
+      },
+      "relative": {
+        "point": -0.07975532307697125,
+        "ci_low": -0.08412907653719846,
+        "ci_high": -0.07521892121128318,
+        "bias_correction": 0.02256156839022472,
+        "acceleration": 0.00044190939090601794
+      }
+    },
+    {
+      "dataset": "wine",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_points": 5414,
+      "absolute": {
+        "point": -0.016393019327652858,
+        "ci_low": -0.019317041405559652,
+        "ci_high": -0.013591275353284837,
+        "bias_correction": -0.01378689226308428,
+        "acceleration": -0.0010298651345684734
+      },
+      "relative": {
+        "point": -0.05572724110791211,
+        "ci_low": -0.06666218988623913,
+        "ci_high": -0.0461684003011933,
+        "bias_correction": -0.043880072299401184,
+        "acceleration": 5.944707414287823e-05
+      }
+    },
+    {
+      "dataset": "yacht",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_published",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_published",
+      "n_points": 256,
+      "absolute": {
+        "point": -0.043629066336781985,
+        "ci_low": -0.09355194369700871,
+        "ci_high": -0.0020814281657970915,
+        "bias_correction": -0.016293804724859254,
+        "acceleration": -0.015536503425985717
+      },
+      "relative": {
+        "point": -0.09752664690436745,
+        "ci_low": -0.18950940035172684,
+        "ci_high": -0.0027943619440332595,
+        "bias_correction": 0.0025066308995717666,
+        "acceleration": -0.0018002180361561357
+      }
+    },
+    {
+      "dataset": "california_housing",
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_points": 17200,
+      "absolute": {
+        "point": 0.004802197198597424,
+        "ci_low": 0.003506643588056106,
+        "ci_high": 0.006081778711465645,
+        "bias_correction": -0.02883021851774051,
+        "acceleration": 0.0009430259135751628
+      },
+      "relative": {
+        "point": 0.0239748043355016,
+        "ci_low": 0.01749894226499313,
+        "ci_high": 0.030641214875516905,
+        "bias_correction": -0.021307952628745463,
+        "acceleration": 0.0005056184393231129
+      }
+    },
+    {
+      "dataset": "concrete",
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_points": 858,
+      "absolute": {
+        "point": -0.530177781112795,
+        "ci_low": -0.6334108870466901,
+        "ci_high": -0.42141676478231577,
+        "bias_correction": -0.01378689226308428,
+        "acceleration": 0.0031862840550853006
+      },
+      "relative": {
+        "point": -0.19544670706581233,
+        "ci_low": -0.2340375680638371,
+        "ci_high": -0.1559523061756985,
+        "bias_correction": -0.021307952628745463,
+        "acceleration": 0.009659396861285847
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_points": 368,
+      "absolute": {
+        "point": -1.4912405337461223,
+        "ci_low": -2.9258711305201026,
+        "ci_high": 0.1428183935622227,
+        "bias_correction": 0.013786892263084142,
+        "acceleration": 0.00911640326809866
+      },
+      "relative": {
+        "point": -0.04138085065782873,
+        "ci_low": -0.08195353165498555,
+        "ci_high": 0.0038017115934895545,
+        "bias_correction": 0.0025066308995717666,
+        "acceleration": 0.010210312272138703
+      }
+    },
+    {
+      "dataset": "energy",
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_points": 640,
+      "absolute": {
+        "point": -0.0225340021250304,
+        "ci_low": -0.03411156185298011,
+        "ci_high": -0.011476364352063177,
+        "bias_correction": -0.04137116513242771,
+        "acceleration": 0.00047020782839533827
+      },
+      "relative": {
+        "point": -0.0953398942411827,
+        "ci_low": -0.14113489147260874,
+        "ci_high": -0.04788833697151593,
+        "bias_correction": -0.016293804724859254,
+        "acceleration": 0.004045352405598518
+      }
+    },
+    {
+      "dataset": "kin8nm",
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_points": 6826,
+      "absolute": {
+        "point": -0.006550785015670982,
+        "ci_low": -0.007201721182985163,
+        "ci_high": -0.0059824306332808335,
+        "bias_correction": -0.0401168101849681,
+        "acceleration": -8.222569345730313e-05
+      },
+      "relative": {
+        "point": -0.1004787045903407,
+        "ci_low": -0.10984529394588648,
+        "ci_high": -0.092012412404271,
+        "bias_correction": -0.046389255705389994,
+        "acceleration": 0.0010774624014107607
+      }
+    },
+    {
+      "dataset": "naval",
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_points": 9945,
+      "absolute": {
+        "point": 6.149378759695863e-05,
+        "ci_low": 5.7179303323039967e-05,
+        "ci_high": 6.564582321257215e-05,
+        "bias_correction": -0.005013277548926657,
+        "acceleration": 0.0021017554993498053
+      },
+      "relative": {
+        "point": 0.3772394774185099,
+        "ci_low": 0.3463210864847488,
+        "ci_high": 0.4058805250273072,
+        "bias_correction": 0.015040336678635672,
+        "acceleration": -0.00930502250366102
+      }
+    },
+    {
+      "dataset": "power_plant",
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_points": 7973,
+      "absolute": {
+        "point": -0.06357086037928639,
+        "ci_low": -0.07605270626958816,
+        "ci_high": -0.050710249049460344,
+        "bias_correction": 0.016293804724859116,
+        "acceleration": 0.000580212374292911
+      },
+      "relative": {
+        "point": -0.03901182851905585,
+        "ci_low": -0.04644881446358694,
+        "ci_high": -0.031001074543195287,
+        "bias_correction": 0.02256156839022472,
+        "acceleration": 0.0011775805153234275
+      }
+    },
+    {
+      "dataset": "protein",
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_points": 38108,
+      "absolute": {
+        "point": 0.07974613669990904,
+        "ci_low": 0.07265887938459388,
+        "ci_high": 0.08644070330137787,
+        "bias_correction": -0.021307952628745463,
+        "acceleration": 3.2583748409302104e-05
+      },
+      "relative": {
+        "point": 0.046809379216751705,
+        "ci_low": 0.04255302316269382,
+        "ci_high": 0.05090635915707703,
+        "bias_correction": -0.02381521960940948,
+        "acceleration": -0.00032780107294741874
+      }
+    },
+    {
+      "dataset": "wine",
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_points": 5414,
+      "absolute": {
+        "point": 0.023147078880064287,
+        "ci_low": 0.019588220222071163,
+        "ci_high": 0.026611316021808988,
+        "bias_correction": -0.02632263631095278,
+        "acceleration": -0.001495288906828391
+      },
+      "relative": {
+        "point": 0.07868732537375059,
+        "ci_low": 0.06605247618852293,
+        "ci_high": 0.09194603465094164,
+        "bias_correction": 0.0,
+        "acceleration": -0.0022673864724170934
+      }
+    },
+    {
+      "dataset": "yacht",
+      "pair": "treeffuser_fm vs treeffuser_published",
+      "space_a": "treeffuser_fm",
+      "space_b": "treeffuser_published",
+      "n_points": 256,
+      "absolute": {
+        "point": -0.16854885800897534,
+        "ci_low": -0.21880470943915362,
+        "ci_high": -0.123917077701022,
+        "bias_correction": -0.020054370352950636,
+        "acceleration": -0.005426667421669803
+      },
+      "relative": {
+        "point": -0.3767672870715882,
+        "ci_low": -0.46296564919484795,
+        "ci_high": -0.24394887361893422,
+        "bias_correction": 0.0941374143235364,
+        "acceleration": 0.050491001969055586
+      }
+    },
+    {
+      "dataset": "california_housing",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_points": 17200,
+      "absolute": {
+        "point": -0.014669220449516657,
+        "ci_low": -0.015886093519588286,
+        "ci_high": -0.013431680901950517,
+        "bias_correction": 0.02256156839022472,
+        "acceleration": -0.0006320254047867238
+      },
+      "relative": {
+        "point": -0.07152087943487168,
+        "ci_low": -0.07752920041698237,
+        "ci_high": -0.06553146104336147,
+        "bias_correction": 0.018800819591187533,
+        "acceleration": 0.0008749854173445789
+      }
+    },
+    {
+      "dataset": "concrete",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_points": 858,
+      "absolute": {
+        "point": 0.08773259023551772,
+        "ci_low": 0.032805564158485026,
+        "ci_high": 0.14604440456991147,
+        "bias_correction": 0.05266352689406844,
+        "acceleration": 0.005105820695343359
+      },
+      "relative": {
+        "point": 0.0401987889583179,
+        "ci_low": 0.014388582931383046,
+        "ci_high": 0.06883675268638743,
+        "bias_correction": 0.05642906916247392,
+        "acceleration": 0.002270020549575829
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_points": 368,
+      "absolute": {
+        "point": -0.5685256789234643,
+        "ci_low": -2.3136760516776484,
+        "ci_high": 1.1360797137466694,
+        "bias_correction": 0.0025066308995717666,
+        "acceleration": -0.005573454381551898
+      },
+      "relative": {
+        "point": -0.016457190623536865,
+        "ci_low": -0.06422597278289527,
+        "ci_high": 0.03446049086477577,
+        "bias_correction": 0.005013277548926657,
+        "acceleration": -0.00518039519906786
+      }
+    },
+    {
+      "dataset": "energy",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_points": 640,
+      "absolute": {
+        "point": -0.015059039910556737,
+        "ci_low": -0.025677303567526604,
+        "ci_high": -0.007664370806143347,
+        "bias_correction": -0.010026681100274765,
+        "acceleration": -0.02971898609957731
+      },
+      "relative": {
+        "point": -0.07042845806811253,
+        "ci_low": -0.1126765644572057,
+        "ci_high": -0.03558413659419859,
+        "bias_correction": -0.0012533144654325557,
+        "acceleration": -0.02813462087448843
+      }
+    },
+    {
+      "dataset": "kin8nm",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_points": 6826,
+      "absolute": {
+        "point": -0.0025993920111475055,
+        "ci_low": -0.002960117494753844,
+        "ci_high": -0.002199113853659809,
+        "bias_correction": 0.03510000177270885,
+        "acceleration": -0.0005649851901908081
+      },
+      "relative": {
+        "point": -0.0443242107225999,
+        "ci_low": -0.05043126396967874,
+        "ci_high": -0.03773708430624729,
+        "bias_correction": 0.015040336678635672,
+        "acceleration": 0.00018460713343185553
+      }
+    },
+    {
+      "dataset": "naval",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_points": 9945,
+      "absolute": {
+        "point": -9.564653164795207e-05,
+        "ci_low": -9.96420233912805e-05,
+        "ci_high": -9.166569546354144e-05,
+        "bias_correction": 0.003759951271145795,
+        "acceleration": -0.005622990750611612
+      },
+      "relative": {
+        "point": -0.4260353681611641,
+        "ci_low": -0.44052676816973063,
+        "ci_high": -0.41210495628980615,
+        "bias_correction": -0.037608287661255936,
+        "acceleration": 0.007732600496366421
+      }
+    },
+    {
+      "dataset": "power_plant",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_points": 7973,
+      "absolute": {
+        "point": -0.09117138348015486,
+        "ci_low": -0.10315108855786059,
+        "ci_high": -0.07888705357217957,
+        "bias_correction": -0.018800819591187675,
+        "acceleration": -9.138962424332802e-05
+      },
+      "relative": {
+        "point": -0.05822087393666735,
+        "ci_low": -0.06608820648138836,
+        "ci_high": -0.050671683737742966,
+        "bias_correction": -0.046389255705389994,
+        "acceleration": 0.00095020799619091
+      }
+    },
+    {
+      "dataset": "protein",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_points": 38108,
+      "absolute": {
+        "point": -0.21562016457775446,
+        "ci_low": -0.22334978512923326,
+        "ci_high": -0.20749922695928064,
+        "bias_correction": 0.03510000177270885,
+        "acceleration": -0.0001886056557627188
+      },
+      "relative": {
+        "point": -0.1209052047168528,
+        "ci_low": -0.1251795380072549,
+        "ci_high": -0.11638314871987405,
+        "bias_correction": 0.045134628481421316,
+        "acceleration": 0.0008136383562177831
+      }
+    },
+    {
+      "dataset": "wine",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_points": 5414,
+      "absolute": {
+        "point": -0.039540098207717145,
+        "ci_low": -0.04244459140149393,
+        "ci_high": -0.036444834693978544,
+        "bias_correction": 0.006266611701750335,
+        "acceleration": 0.0029277292465643306
+      },
+      "relative": {
+        "point": -0.12460938709471706,
+        "ci_low": -0.1348501624039717,
+        "ci_high": -0.11367363177354256,
+        "bias_correction": 0.02506890825871106,
+        "acceleration": 0.003840305895789676
+      }
+    },
+    {
+      "dataset": "yacht",
+      "pair": "treeffuser_score_flex_sde vs treeffuser_fm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "treeffuser_fm",
+      "n_points": 256,
+      "absolute": {
+        "point": 0.12491979167219336,
+        "ci_low": 0.09903246533064464,
+        "ci_high": 0.14596431288398748,
+        "bias_correction": -0.037608287661255936,
+        "acceleration": -0.024063383306718963
+      },
+      "relative": {
+        "point": 0.44805196257292096,
+        "ci_low": 0.272782283953207,
+        "ci_high": 0.6066303825987124,
+        "bias_correction": -0.07904101480170984,
+        "acceleration": -0.06913144104776107
+      }
+    },
+    {
+      "dataset": "california_housing",
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_points": 17200,
+      "absolute": {
+        "point": -0.018326335610076655,
+        "ci_low": -0.019536600376580157,
+        "ci_high": -0.017040983235899206,
+        "bias_correction": 0.02381521960940934,
+        "acceleration": -0.0008012608035333809
+      },
+      "relative": {
+        "point": -0.08778614326054501,
+        "ci_low": -0.09346041220071281,
+        "ci_high": -0.08178345657210476,
+        "bias_correction": 0.026322636310952642,
+        "acceleration": 0.0013900770940535147
+      }
+    },
+    {
+      "dataset": "concrete",
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_points": 858,
+      "absolute": {
+        "point": 0.06339761747274553,
+        "ci_low": -0.01463984709246945,
+        "ci_high": 0.14210972909864578,
+        "bias_correction": 0.007519955698540524,
+        "acceleration": 0.004779827309968989
+      },
+      "relative": {
+        "point": 0.02872825720280837,
+        "ci_low": -0.006011713958171076,
+        "ci_high": 0.06634198497839623,
+        "bias_correction": 0.021307952628745325,
+        "acceleration": 0.003497556901625383
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_points": 368,
+      "absolute": {
+        "point": 1.125370462008732,
+        "ci_low": -0.11220720413400731,
+        "ci_high": 2.425849501119001,
+        "bias_correction": 0.016293804724859116,
+        "acceleration": 0.0016532599310318434
+      },
+      "relative": {
+        "point": 0.03425593942299853,
+        "ci_low": -0.0032634460532012357,
+        "ci_high": 0.07539452378872757,
+        "bias_correction": 0.02256156839022472,
+        "acceleration": 0.0001905870403464116
+      }
+    },
+    {
+      "dataset": "energy",
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_points": 640,
+      "absolute": {
+        "point": -0.037656428256013896,
+        "ci_low": -0.05255039630853064,
+        "ci_high": -0.024458470956507154,
+        "bias_correction": -0.011280066443693096,
+        "acceleration": -0.01608641494028903
+      },
+      "relative": {
+        "point": -0.15927917757022253,
+        "ci_low": -0.2091841230774556,
+        "ci_high": -0.10848744866907127,
+        "bias_correction": -0.02381521960940948,
+        "acceleration": -0.011409808064030566
+      }
+    },
+    {
+      "dataset": "kin8nm",
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_points": 6826,
+      "absolute": {
+        "point": -0.006450762584504124,
+        "ci_low": -0.0070771429408652605,
+        "ci_high": -0.005875062169285259,
+        "bias_correction": -0.005013277548926657,
+        "acceleration": -0.000737958862215535
+      },
+      "relative": {
+        "point": -0.10321824475205721,
+        "ci_low": -0.11234845763754249,
+        "ci_high": -0.09473549046336413,
+        "bias_correction": -0.010026681100274765,
+        "acceleration": 0.0004925279209305712
+      }
+    },
+    {
+      "dataset": "naval",
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_points": 9945,
+      "absolute": {
+        "point": -0.00014861552919556042,
+        "ci_low": -0.00015361710879357104,
+        "ci_high": -0.0001439478388738981,
+        "bias_correction": 0.010026681100274765,
+        "acceleration": -0.010074799673061467
+      },
+      "relative": {
+        "point": -0.5356040844523379,
+        "ci_low": -0.5469039304664306,
+        "ci_high": -0.5237422529328536,
+        "bias_correction": -0.0037599512711459344,
+        "acceleration": 0.007665950237750456
+      }
+    },
+    {
+      "dataset": "power_plant",
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_points": 7973,
+      "absolute": {
+        "point": -0.11552260167701367,
+        "ci_low": -0.12754187438381256,
+        "ci_high": -0.10313024116413448,
+        "bias_correction": -0.02757640573939172,
+        "acceleration": 8.678755856573741e-05
+      },
+      "relative": {
+        "point": -0.0726416441544547,
+        "ci_low": -0.0799473327413343,
+        "ci_high": -0.06482953113256489,
+        "bias_correction": -0.015040336678635672,
+        "acceleration": 0.0016264836803989587
+      }
+    },
+    {
+      "dataset": "protein",
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_points": 38108,
+      "absolute": {
+        "point": -0.1146415572958488,
+        "ci_low": -0.12162385178930205,
+        "ci_high": -0.10700799147186682,
+        "bias_correction": 0.03510000177270885,
+        "acceleration": 2.731823804061022e-06
+      },
+      "relative": {
+        "point": -0.0681415399421866,
+        "ci_low": -0.07230285380474373,
+        "ci_high": -0.06361854073901141,
+        "bias_correction": 0.04764395595447656,
+        "acceleration": 0.0006227919480348622
+      }
+    },
+    {
+      "dataset": "wine",
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_points": 5414,
+      "absolute": {
+        "point": -0.04146580789519,
+        "ci_low": -0.044648673320795675,
+        "ci_high": -0.038452344230682965,
+        "bias_correction": -0.016293804724859254,
+        "acceleration": -0.0015350750095741547
+      },
+      "relative": {
+        "point": -0.12988992336029015,
+        "ci_low": -0.14061056255848048,
+        "ci_high": -0.11980842205384082,
+        "bias_correction": -0.0012533144654325557,
+        "acceleration": 0.0012316332696534812
+      }
+    },
+    {
+      "dataset": "yacht",
+      "pair": "treeffuser_score_flex_sde vs qreg_lightgbm",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "qreg_lightgbm",
+      "n_points": 256,
+      "absolute": {
+        "point": -0.6869438793397822,
+        "ci_low": -0.9857923819838165,
+        "ci_high": -0.4714358706291128,
+        "bias_correction": -0.05642906916247406,
+        "acceleration": -0.027673394117725354
+      },
+      "relative": {
+        "point": -0.6298365065860954,
+        "ci_low": -0.691687305505588,
+        "ci_high": -0.5454536024140929,
+        "bias_correction": -0.03008407662018911,
+        "acceleration": -0.003033673882641107
+      }
+    },
+    {
+      "dataset": "california_housing",
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_points": 17200,
+      "absolute": {
+        "point": -0.03171165762925343,
+        "ci_low": -0.0332871551421807,
+        "ci_high": -0.0301271806822202,
+        "bias_correction": 0.003759951271145795,
+        "acceleration": 0.00026093370894421435
+      },
+      "relative": {
+        "point": -0.14275112422300448,
+        "ci_low": -0.14984825685219053,
+        "ci_high": -0.13532950066078334,
+        "bias_correction": 0.011280066443692957,
+        "acceleration": 0.0027473873587438766
+      }
+    },
+    {
+      "dataset": "concrete",
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_points": 858,
+      "absolute": {
+        "point": -0.2760468874307982,
+        "ci_low": -0.36975367526753844,
+        "ci_high": -0.17328056458933225,
+        "bias_correction": 0.012533469508069276,
+        "acceleration": 0.002550835939719503
+      },
+      "relative": {
+        "point": -0.10841319892722603,
+        "ci_low": -0.144667686390639,
+        "ci_high": -0.0680083747348717,
+        "bias_correction": 0.017547298372150792,
+        "acceleration": 0.005989915301043956
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_points": 368,
+      "absolute": {
+        "point": 2.437304359275025,
+        "ci_low": 1.0538170406081502,
+        "ci_high": 3.856181581051084,
+        "bias_correction": 0.0,
+        "acceleration": 0.004119618312490664
+      },
+      "relative": {
+        "point": 0.07727685539259638,
+        "ci_low": 0.032700753450226834,
+        "ci_high": 0.1240586073946458,
+        "bias_correction": -0.005013277548926657,
+        "acceleration": 0.0014663154921568814
+      }
+    },
+    {
+      "dataset": "energy",
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_points": 640,
+      "absolute": {
+        "point": -0.06994834904908204,
+        "ci_low": -0.08912091744578696,
+        "ci_high": -0.053695746705323726,
+        "bias_correction": -0.03133798202142662,
+        "acceleration": -0.012752189069585085
+      },
+      "relative": {
+        "point": -0.2603119685519712,
+        "ci_low": -0.30916947845972415,
+        "ci_high": -0.2096242868029737,
+        "bias_correction": -0.017547298372150792,
+        "acceleration": -0.007429243288820837
+      }
+    },
+    {
+      "dataset": "kin8nm",
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_points": 6826,
+      "absolute": {
+        "point": -0.02008627237385653,
+        "ci_low": -0.02098735322439451,
+        "ci_high": -0.01926298958664695,
+        "bias_correction": -0.03008407662018911,
+        "acceleration": -0.000764676454790571
+      },
+      "relative": {
+        "point": -0.2638353364593712,
+        "ci_low": -0.27413008741817413,
+        "ci_high": -0.25442546342176187,
+        "bias_correction": -0.06647457391662948,
+        "acceleration": 0.0018222297372779083
+      }
+    },
+    {
+      "dataset": "naval",
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_points": 9945,
+      "absolute": {
+        "point": -6.997129304795073e-05,
+        "ci_low": -7.403087482167706e-05,
+        "ci_high": -6.5965627302952e-05,
+        "bias_correction": -0.008773311508328191,
+        "acceleration": 0.0029462397317937617
+      },
+      "relative": {
+        "point": -0.35191782921118414,
+        "ci_low": -0.3676505812465815,
+        "ci_high": -0.3350616528785981,
+        "bias_correction": -0.021307952628745463,
+        "acceleration": 0.017033531098757732
+      }
+    },
+    {
+      "dataset": "power_plant",
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_points": 7973,
+      "absolute": {
+        "point": -0.12369752126999822,
+        "ci_low": -0.13787873388702881,
+        "ci_high": -0.10922893683537573,
+        "bias_correction": -0.021307952628745463,
+        "acceleration": 0.00119767713403197
+      },
+      "relative": {
+        "point": -0.07738431546865762,
+        "ci_low": -0.08635800209586558,
+        "ci_high": -0.0680150841667168,
+        "bias_correction": -0.011280066443693096,
+        "acceleration": 0.002290714865862823
+      }
+    },
+    {
+      "dataset": "protein",
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_points": 38108,
+      "absolute": {
+        "point": 0.1687017174241665,
+        "ci_low": 0.1601433024507519,
+        "ci_high": 0.17686859136624544,
+        "bias_correction": -0.018800819591187675,
+        "acceleration": 0.0013564799942153137
+      },
+      "relative": {
+        "point": 0.12058217975857773,
+        "ci_low": 0.11420306077512138,
+        "ci_high": 0.12644677096067614,
+        "bias_correction": -0.018800819591187675,
+        "acceleration": 0.0005906407288320968
+      }
+    },
+    {
+      "dataset": "wine",
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_points": 5414,
+      "absolute": {
+        "point": 0.031279453567280846,
+        "ci_low": 0.027857806001300223,
+        "ci_high": 0.03460773606589463,
+        "bias_correction": -0.015040336678635672,
+        "acceleration": 0.003191575836160683
+      },
+      "relative": {
+        "point": 0.12689803930173632,
+        "ci_low": 0.11299877255424579,
+        "ci_high": 0.14123199582590226,
+        "bias_correction": -0.017547298372150792,
+        "acceleration": 0.00200260642095633
+      }
+    },
+    {
+      "dataset": "yacht",
+      "pair": "treeffuser_score_flex_sde vs quantile_forest",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "quantile_forest",
+      "n_points": 256,
+      "absolute": {
+        "point": -0.05892399004815063,
+        "ci_low": -0.12664309609262245,
+        "ci_high": -0.006737892452518509,
+        "bias_correction": -0.0025066308995717666,
+        "acceleration": -0.027326373164388598
+      },
+      "relative": {
+        "point": -0.127361842415895,
+        "ci_low": -0.23562363965658442,
+        "ci_high": -0.017206511150698895,
+        "bias_correction": -0.02506890825871106,
+        "acceleration": -0.023644096647963932
+      }
+    },
+    {
+      "dataset": "california_housing",
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_points": 17200,
+      "absolute": {
+        "point": -0.046485072701091895,
+        "ci_low": -0.04848716556421221,
+        "ci_high": -0.044598449809661184,
+        "bias_correction": 0.016293804724859116,
+        "acceleration": -0.00048166568153211757
+      },
+      "relative": {
+        "point": -0.19620587633058792,
+        "ci_low": -0.2038174315348046,
+        "ci_high": -0.1884275893561907,
+        "bias_correction": 0.038862518354400355,
+        "acceleration": 0.001940002922605303
+      }
+    },
+    {
+      "dataset": "concrete",
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_points": 858,
+      "absolute": {
+        "point": -0.28780868073863797,
+        "ci_low": -0.3890619979720431,
+        "ci_high": -0.17777743892529024,
+        "bias_correction": 0.05140851469636196,
+        "acceleration": -0.0010467709077351965
+      },
+      "relative": {
+        "point": -0.1125127374944455,
+        "ci_low": -0.14936556732332604,
+        "ci_high": -0.07107575334177814,
+        "bias_correction": 0.032591936696663076,
+        "acceleration": 0.002757821338252104
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_points": 368,
+      "absolute": {
+        "point": 1.404525140849188,
+        "ci_low": 0.1991995151544301,
+        "ci_high": 2.5801083944966843,
+        "bias_correction": -0.01378689226308428,
+        "acceleration": -0.00016768636563547053
+      },
+      "relative": {
+        "point": 0.04311972906973429,
+        "ci_low": 0.005568534473084451,
+        "ci_high": 0.07984245916459135,
+        "bias_correction": -0.03133798202142662,
+        "acceleration": -0.0016304441014935254
+      }
+    },
+    {
+      "dataset": "energy",
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_points": 640,
+      "absolute": {
+        "point": -0.10649960579467005,
+        "ci_low": -0.12420100046379234,
+        "ci_high": -0.09016960252102652,
+        "bias_correction": -0.020054370352950636,
+        "acceleration": -0.008959494455836324
+      },
+      "relative": {
+        "point": -0.34888054310193056,
+        "ci_low": -0.38874698538031754,
+        "ci_high": -0.30602774344466527,
+        "bias_correction": -0.005013277548926657,
+        "acceleration": 0.003643356010654198
+      }
+    },
+    {
+      "dataset": "kin8nm",
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_points": 6826,
+      "absolute": {
+        "point": -0.013801587768156293,
+        "ci_low": -0.01472880007324246,
+        "ci_high": -0.012845750019143365,
+        "bias_correction": 0.02757640573939172,
+        "acceleration": -0.001028441845818131
+      },
+      "relative": {
+        "point": -0.1975969619524336,
+        "ci_low": -0.20881691668379973,
+        "ci_high": -0.1853962558759781,
+        "bias_correction": 0.026322636310952642,
+        "acceleration": 0.0004960496102730109
+      }
+    },
+    {
+      "dataset": "naval",
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_points": 9945,
+      "absolute": {
+        "point": -0.00020778083404039558,
+        "ci_low": -0.00021524161237097364,
+        "ci_high": -0.00020136274930928616,
+        "bias_correction": -0.021307952628745463,
+        "acceleration": -0.005303740922476917
+      },
+      "relative": {
+        "point": -0.6172232801804932,
+        "ci_low": -0.6279338614113127,
+        "ci_high": -0.6055889956045328,
+        "bias_correction": 0.0025066308995717666,
+        "acceleration": 0.011803280814442757
+      }
+    },
+    {
+      "dataset": "power_plant",
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_points": 7973,
+      "absolute": {
+        "point": -0.46026307502713415,
+        "ci_low": -0.48313632780442806,
+        "ci_high": -0.43902044937460555,
+        "bias_correction": -0.04889873121265653,
+        "acceleration": -0.0011666827679813329
+      },
+      "relative": {
+        "point": -0.23785607235794304,
+        "ci_low": -0.24864709211533526,
+        "ci_high": -0.2268467177450139,
+        "bias_correction": -0.02506890825871106,
+        "acceleration": 0.002509011900379777
+      }
+    },
+    {
+      "dataset": "protein",
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_points": 38108,
+      "absolute": {
+        "point": -0.43237257666390416,
+        "ci_low": -0.4422290786188701,
+        "ci_high": -0.4220468055549089,
+        "bias_correction": 0.03008407662018911,
+        "acceleration": -0.0002127418120593368
+      },
+      "relative": {
+        "point": -0.2161717613744243,
+        "ci_low": -0.2209017299662004,
+        "ci_high": -0.21107860065396358,
+        "bias_correction": 0.021307952628745325,
+        "acceleration": 0.0010318784714463086
+      }
+    },
+    {
+      "dataset": "wine",
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_points": 5414,
+      "absolute": {
+        "point": -0.09373963333961388,
+        "ci_low": -0.09853225130653864,
+        "ci_high": -0.08921329472750468,
+        "bias_correction": -0.02381521960940948,
+        "acceleration": -0.0019056428502136698
+      },
+      "relative": {
+        "point": -0.252319335017348,
+        "ci_low": -0.26634918351799164,
+        "ci_high": -0.23980114951481077,
+        "bias_correction": -0.038862518354400494,
+        "acceleration": 0.0017470685422224992
+      }
+    },
+    {
+      "dataset": "yacht",
+      "pair": "treeffuser_score_flex_sde vs catboost_uncertainty",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "catboost_uncertainty",
+      "n_points": 256,
+      "absolute": {
+        "point": -0.05328628543713787,
+        "ci_low": -0.12831392542885423,
+        "ci_high": -0.0005821178912386216,
+        "bias_correction": -0.07904101480170984,
+        "acceleration": -0.02784915605857284
+      },
+      "relative": {
+        "point": -0.11659698254262924,
+        "ci_low": -0.2280412897355948,
+        "ci_high": 0.006850115985531261,
+        "bias_correction": -0.046389255705389994,
+        "acceleration": -0.019512516385550478
+      }
+    },
+    {
+      "dataset": "california_housing",
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_points": 17200,
+      "absolute": {
+        "point": -0.05200190441209154,
+        "ci_low": -0.05417938931903017,
+        "ci_high": -0.04982351036250239,
+        "bias_correction": 0.006266611701750335,
+        "acceleration": -0.0012497540998915944
+      },
+      "relative": {
+        "point": -0.21449682276727458,
+        "ci_low": -0.2221846657972629,
+        "ci_high": -0.20612723295429192,
+        "bias_correction": 0.028830218517740373,
+        "acceleration": 0.001754565103222234
+      }
+    },
+    {
+      "dataset": "concrete",
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_points": 858,
+      "absolute": {
+        "point": -0.3754226840361716,
+        "ci_low": -0.524025229314821,
+        "ci_high": -0.23669717816503352,
+        "bias_correction": -0.012533469508069276,
+        "acceleration": -0.00030491515514879925
+      },
+      "relative": {
+        "point": -0.14190327782574372,
+        "ci_low": -0.19115357998879123,
+        "ci_high": -0.09364374953618884,
+        "bias_correction": -0.010026681100274765,
+        "acceleration": 0.0042797839814088315
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_points": 368,
+      "absolute": {
+        "point": -0.12131576103795538,
+        "ci_low": -1.3704782088729168,
+        "ci_high": 1.1489886950412291,
+        "bias_correction": 0.011280066443692957,
+        "acceleration": -0.0036188147983200877
+      },
+      "relative": {
+        "point": -0.003557801261897034,
+        "ci_low": -0.0392430161671252,
+        "ci_high": 0.03515004188309849,
+        "bias_correction": 0.011280066443692957,
+        "acceleration": -0.0035610872445119594
+      }
+    },
+    {
+      "dataset": "energy",
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_points": 640,
+      "absolute": {
+        "point": -0.03000871541444211,
+        "ci_low": -0.04289283200999593,
+        "ci_high": -0.016809950853625102,
+        "bias_correction": -0.0012533144654325557,
+        "acceleration": -0.0024299128989439507
+      },
+      "relative": {
+        "point": -0.1311741385672235,
+        "ci_low": -0.18130950617415742,
+        "ci_high": -0.07788374751590423,
+        "bias_correction": -0.008773311508328191,
+        "acceleration": 0.0007942493178280313
+      }
+    },
+    {
+      "dataset": "kin8nm",
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_points": 6826,
+      "absolute": {
+        "point": -0.03721264228342351,
+        "ci_low": -0.03863405718429759,
+        "ci_high": -0.03582501530350379,
+        "bias_correction": -0.02506890825871106,
+        "acceleration": -0.002798828591564129
+      },
+      "relative": {
+        "point": -0.3990280121939662,
+        "ci_low": -0.40841382380449287,
+        "ci_high": -0.3891793750865948,
+        "bias_correction": -0.03133798202142662,
+        "acceleration": -0.00029795125451303464
+      }
+    },
+    {
+      "dataset": "naval",
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_points": 9945,
+      "absolute": {
+        "point": -0.0002795630965590138,
+        "ci_low": -0.00028790110840851244,
+        "ci_high": -0.0002723338743264741,
+        "bias_correction": -0.02381521960940948,
+        "acceleration": -0.005810524622325985
+      },
+      "relative": {
+        "point": -0.6844985330364988,
+        "ci_low": -0.693620916095632,
+        "ci_high": -0.6745851109647631,
+        "bias_correction": -0.012533469508069276,
+        "acceleration": 0.011220587171054192
+      }
+    },
+    {
+      "dataset": "power_plant",
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_points": 7973,
+      "absolute": {
+        "point": -3.086414205941546,
+        "ci_low": -13.409021614605244,
+        "ci_high": -0.49862997841530904,
+        "bias_correction": -0.15604189276104993,
+        "acceleration": -0.16649295080825904
+      },
+      "relative": {
+        "point": -0.6766671807318968,
+        "ci_low": -0.9019096561073909,
+        "ci_high": -0.2515187626877247,
+        "bias_correction": -0.11177728320980798,
+        "acceleration": -0.1665944149940691
+      }
+    },
+    {
+      "dataset": "protein",
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_points": 38108,
+      "absolute": {
+        "point": -0.7270942347410716,
+        "ci_low": -0.7482211086506693,
+        "ci_high": -0.7126409530470228,
+        "bias_correction": -0.03384594262165133,
+        "acceleration": -0.034840235612277635
+      },
+      "relative": {
+        "point": -0.31683653166446435,
+        "ci_low": -0.3238427964678336,
+        "ci_high": -0.3111907262609812,
+        "bias_correction": -0.02256156839022472,
+        "acceleration": -0.017182578442462158
+      }
+    },
+    {
+      "dataset": "wine",
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_points": 5414,
+      "absolute": {
+        "point": -0.09489381841296912,
+        "ci_low": -0.09944101439589353,
+        "ci_high": -0.09051590669183229,
+        "bias_correction": -0.008773311508328191,
+        "acceleration": -0.0012982498394207397
+      },
+      "relative": {
+        "point": -0.25463497874800295,
+        "ci_low": -0.2674860380917976,
+        "ci_high": -0.2418436648237827,
+        "bias_correction": 0.021307952628745325,
+        "acceleration": 0.002118964236536387
+      }
+    },
+    {
+      "dataset": "yacht",
+      "pair": "treeffuser_score_flex_sde vs ngboost",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ngboost",
+      "n_points": 256,
+      "absolute": {
+        "point": 0.05367850335328911,
+        "ci_low": -0.00108399862298168,
+        "ci_high": 0.09464626749867291,
+        "bias_correction": -0.05642906916247406,
+        "acceleration": -0.020360622928141777
+      },
+      "relative": {
+        "point": 0.15334622250067578,
+        "ci_low": -0.003908115197951688,
+        "ci_high": 0.3181859567932665,
+        "bias_correction": -0.06270677794321385,
+        "acceleration": -0.028993534871768794
+      }
+    },
+    {
+      "dataset": "california_housing",
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_points": 17200,
+      "absolute": {
+        "point": -0.04514934648275051,
+        "ci_low": -0.04738653879249956,
+        "ci_high": -0.042799020164854984,
+        "bias_correction": 0.028830218517740373,
+        "acceleration": -0.0011126052511636465
+      },
+      "relative": {
+        "point": -0.19164848625444775,
+        "ci_low": -0.2001444321949289,
+        "ci_high": -0.18227377427299118,
+        "bias_correction": 0.037608287661255936,
+        "acceleration": 0.0018066049263508565
+      }
+    },
+    {
+      "dataset": "concrete",
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_points": 858,
+      "absolute": {
+        "point": -0.8433949908840725,
+        "ci_low": -0.9828926807055786,
+        "ci_high": -0.7021129974630822,
+        "bias_correction": 0.013786892263084142,
+        "acceleration": -0.0017081818140315314
+      },
+      "relative": {
+        "point": -0.27087488923874214,
+        "ci_low": -0.31054108312908035,
+        "ci_high": -0.22704644265728435,
+        "bias_correction": 0.021307952628745325,
+        "acceleration": 0.007993033461415139
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_points": 368,
+      "absolute": {
+        "point": 2.7266071080896594,
+        "ci_low": 1.263851981365032,
+        "ci_high": 4.291271890980858,
+        "bias_correction": 0.0012533144654324165,
+        "acceleration": 0.0031814708263202714
+      },
+      "relative": {
+        "point": 0.08724975748577772,
+        "ci_low": 0.03946340124167934,
+        "ci_high": 0.14132603880783873,
+        "bias_correction": 0.006266611701750335,
+        "acceleration": 0.000615776923285811
+      }
+    },
+    {
+      "dataset": "energy",
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_points": 640,
+      "absolute": {
+        "point": -0.4276154281920753,
+        "ci_low": -0.4841156199993357,
+        "ci_high": -0.377730410546546,
+        "bias_correction": 0.02256156839022472,
+        "acceleration": -0.017474628493790983
+      },
+      "relative": {
+        "point": -0.6826808519795371,
+        "ci_low": -0.7117967424886034,
+        "ci_high": -0.64894046260919,
+        "bias_correction": 0.037608287661255936,
+        "acceleration": -0.0010317500954847244
+      }
+    },
+    {
+      "dataset": "kin8nm",
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_points": 6826,
+      "absolute": {
+        "point": 0.019369118513827645,
+        "ci_low": 0.018408840289383336,
+        "ci_high": 0.020282138652191556,
+        "bias_correction": -0.037608287661255936,
+        "acceleration": 0.0023862815146989125
+      },
+      "relative": {
+        "point": 0.5281076405620283,
+        "ci_low": 0.4990331822997513,
+        "ci_high": 0.5561841110558731,
+        "bias_correction": -0.006266611701750474,
+        "acceleration": 1.5948054684928512e-05
+      }
+    },
+    {
+      "dataset": "naval",
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_points": 9945,
+      "absolute": {
+        "point": -0.00015565358290944154,
+        "ci_low": -0.00016683450368033844,
+        "ci_high": -0.00014471123177473106,
+        "bias_correction": 0.016293804724859116,
+        "acceleration": -0.008008470196615533
+      },
+      "relative": {
+        "point": -0.547092026383254,
+        "ci_low": -0.5655997257869173,
+        "ci_high": -0.5277665096535058,
+        "bias_correction": -0.008773311508328191,
+        "acceleration": -0.0015645455979830596
+      }
+    },
+    {
+      "dataset": "power_plant",
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_points": 7973,
+      "absolute": {
+        "point": -0.5906067778270172,
+        "ci_low": -0.613483779339461,
+        "ci_high": -0.5671084354219632,
+        "bias_correction": 0.0,
+        "acceleration": -0.0017831488516405977
+      },
+      "relative": {
+        "point": -0.28595379131675663,
+        "ci_low": -0.2963173638007955,
+        "ci_high": -0.27503311737617964,
+        "bias_correction": 0.003759951271145795,
+        "acceleration": 0.003127393373044492
+      }
+    },
+    {
+      "dataset": "protein",
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_points": 38108,
+      "absolute": {
+        "point": -0.2776277879907112,
+        "ci_low": -0.289544115397781,
+        "ci_high": -0.26592704132544526,
+        "bias_correction": 0.026322636310952642,
+        "acceleration": 0.00020973616014720225
+      },
+      "relative": {
+        "point": -0.15044399620935145,
+        "ci_low": -0.15660515221915167,
+        "ci_high": -0.14397215134495725,
+        "bias_correction": 0.0401168101849681,
+        "acceleration": 0.0010102207056105362
+      }
+    },
+    {
+      "dataset": "wine",
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_points": 5414,
+      "absolute": {
+        "point": -0.08553376511946126,
+        "ci_low": -0.09043607827277073,
+        "ci_high": -0.0805891424631786,
+        "bias_correction": -0.006266611701750474,
+        "acceleration": -0.00010231065543812272
+      },
+      "relative": {
+        "point": -0.23543172892368952,
+        "ci_low": -0.2501402601461669,
+        "ci_high": -0.22144698422653938,
+        "bias_correction": -0.02256156839022472,
+        "acceleration": 0.0025742821635698775
+      }
+    },
+    {
+      "dataset": "yacht",
+      "pair": "treeffuser_score_flex_sde vs deep_ensemble",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "deep_ensemble",
+      "n_points": 256,
+      "absolute": {
+        "point": -0.28413413479435373,
+        "ci_low": -0.4266364887818608,
+        "ci_high": -0.18775678853709937,
+        "bias_correction": -0.06898695897232805,
+        "acceleration": -0.037279754238765915
+      },
+      "relative": {
+        "point": -0.4130694703188514,
+        "ci_low": -0.5025758699580103,
+        "ci_high": -0.318824092533679,
+        "bias_correction": -0.037608287661255936,
+        "acceleration": -0.02414737601445064
+      }
+    },
+    {
+      "dataset": "california_housing",
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_points": 17200,
+      "absolute": {
+        "point": -0.03147936024844836,
+        "ci_low": -0.033334282404867646,
+        "ci_high": -0.02972697209435112,
+        "bias_correction": -0.020054370352950636,
+        "acceleration": -0.0007025828624017535
+      },
+      "relative": {
+        "point": -0.14185376525478213,
+        "ci_low": -0.14959415107468707,
+        "ci_high": -0.13457132195247698,
+        "bias_correction": -0.02381521960940948,
+        "acceleration": 0.0016501623616954333
+      }
+    },
+    {
+      "dataset": "concrete",
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_points": 858,
+      "absolute": {
+        "point": -0.7110686378543121,
+        "ci_low": -0.8414761845691818,
+        "ci_high": -0.5859022233121967,
+        "bias_correction": 0.003759951271145795,
+        "acceleration": -0.001559254947612574
+      },
+      "relative": {
+        "point": -0.23851201169506797,
+        "ci_low": -0.2755905974693434,
+        "ci_high": -0.1980757862697516,
+        "bias_correction": 0.03008407662018911,
+        "acceleration": 0.007082635641227061
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_points": 368,
+      "absolute": {
+        "point": 0.1168631854122566,
+        "ci_low": -1.3830429004704883,
+        "ci_high": 1.646212426035546,
+        "bias_correction": -0.010026681100274765,
+        "acceleration": 0.004248809546505618
+      },
+      "relative": {
+        "point": 0.003451329145818023,
+        "ci_low": -0.040031578484788416,
+        "ci_high": 0.04943164924443843,
+        "bias_correction": -0.012533469508069276,
+        "acceleration": 0.004130087176066428
+      }
+    },
+    {
+      "dataset": "energy",
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_points": 640,
+      "absolute": {
+        "point": -0.12709546272526495,
+        "ci_low": -0.1682997203649675,
+        "ci_high": -0.09900469396394943,
+        "bias_correction": -0.02632263631095278,
+        "acceleration": -0.041547453563671635
+      },
+      "relative": {
+        "point": -0.3900347032139986,
+        "ci_low": -0.45560351067292953,
+        "ci_high": -0.3278105043087537,
+        "bias_correction": -0.006266611701750474,
+        "acceleration": -0.03496025039840902
+      }
+    },
+    {
+      "dataset": "kin8nm",
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_points": 6826,
+      "absolute": {
+        "point": -0.01585081224307587,
+        "ci_low": -0.01677357929356169,
+        "ci_high": -0.014978168538154311,
+        "bias_correction": -0.05266352689406844,
+        "acceleration": 6.797242016020415e-05
+      },
+      "relative": {
+        "point": -0.22046742787485915,
+        "ci_low": -0.23184591947927735,
+        "ci_high": -0.2089966091400458,
+        "bias_correction": -0.038862518354400494,
+        "acceleration": 0.0020361347372900105
+      }
+    },
+    {
+      "dataset": "naval",
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_points": 9945,
+      "absolute": {
+        "point": -0.00024216284612803702,
+        "ci_low": -0.00024816438603151144,
+        "ci_high": -0.00023643727511938527,
+        "bias_correction": 0.006266611701750335,
+        "acceleration": -0.0037278671713374964
+      },
+      "relative": {
+        "point": -0.6526947696728366,
+        "ci_low": -0.6620315318960747,
+        "ci_high": -0.6412453727423232,
+        "bias_correction": 0.012533469508069276,
+        "acceleration": 0.019214142855100418
+      }
+    },
+    {
+      "dataset": "power_plant",
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_points": 7973,
+      "absolute": {
+        "point": -0.29027669987734095,
+        "ci_low": -0.3087913035864496,
+        "ci_high": -0.27068540511158246,
+        "bias_correction": 0.010026681100274765,
+        "acceleration": -0.0017394014568458442
+      },
+      "relative": {
+        "point": -0.16445691561156803,
+        "ci_low": -0.17443527851745427,
+        "ci_high": -0.1539577563598404,
+        "bias_correction": 0.006266611701750335,
+        "acceleration": 0.001175123142829262
+      }
+    },
+    {
+      "dataset": "protein",
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_points": 38108,
+      "absolute": {
+        "point": -0.13580189172764157,
+        "ci_low": -0.14889678087414263,
+        "ci_high": -0.12353254562212306,
+        "bias_correction": 0.0012533144654324165,
+        "acceleration": -0.0012294704214510076
+      },
+      "relative": {
+        "point": -0.07971635599427616,
+        "ci_low": -0.08685365977389853,
+        "ci_high": -0.07304029531130275,
+        "bias_correction": -0.0025066308995717666,
+        "acceleration": -0.0007730524381592507
+      }
+    },
+    {
+      "dataset": "wine",
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_points": 5414,
+      "absolute": {
+        "point": -0.04456100886487169,
+        "ci_low": -0.049118308115739126,
+        "ci_high": -0.0400519316279655,
+        "bias_correction": -0.0025066308995717666,
+        "acceleration": -0.0018267439230503532
+      },
+      "relative": {
+        "point": -0.138245143968679,
+        "ci_low": -0.1514144674748906,
+        "ci_high": -0.12515004103810398,
+        "bias_correction": -0.007519955698540524,
+        "acceleration": -2.954473797765821e-05
+      }
+    },
+    {
+      "dataset": "yacht",
+      "pair": "treeffuser_score_flex_sde vs ibug",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "ibug",
+      "n_points": 256,
+      "absolute": {
+        "point": -0.09362689125285589,
+        "ci_low": -0.1888217431601469,
+        "ci_high": -0.02950773221727552,
+        "bias_correction": -0.07275635817603748,
+        "acceleration": -0.03672917007621771
+      },
+      "relative": {
+        "point": -0.1882503173949484,
+        "ci_low": -0.3123217058903483,
+        "ci_high": -0.06064330278255102,
+        "bias_correction": -0.04889873121265653,
+        "acceleration": -0.025692799690622367
+      }
+    },
+    {
+      "dataset": "california_housing",
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_points": 17200,
+      "absolute": {
+        "point": -0.05487872655289572,
+        "ci_low": -0.05748272747123921,
+        "ci_high": -0.052233199362789744,
+        "bias_correction": 0.016293804724859116,
+        "acceleration": -0.0022302511565427227
+      },
+      "relative": {
+        "point": -0.22370851563743038,
+        "ci_low": -0.23255335689120551,
+        "ci_high": -0.21416794396843922,
+        "bias_correction": 0.033845942621651186,
+        "acceleration": 0.0008228289858600552
+      }
+    },
+    {
+      "dataset": "concrete",
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_points": 858,
+      "absolute": {
+        "point": -1.0966626619893027,
+        "ci_low": -1.2632565474412738,
+        "ci_high": -0.9366810023358113,
+        "bias_correction": 0.005013277548926657,
+        "acceleration": -0.0007838035600689739
+      },
+      "relative": {
+        "point": -0.32572231785127737,
+        "ci_low": -0.3657007322601832,
+        "ci_high": -0.28014407316369344,
+        "bias_correction": 0.012533469508069276,
+        "acceleration": 0.009743034363448132
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_points": 368,
+      "absolute": {
+        "point": -2.851725574388894,
+        "ci_low": -4.754224936972633,
+        "ci_high": -0.8138561363851935,
+        "bias_correction": 0.016293804724859116,
+        "acceleration": 0.005178628058255476
+      },
+      "relative": {
+        "point": -0.07743166884053783,
+        "ci_low": -0.12644339132990912,
+        "ci_high": -0.022972993013197843,
+        "bias_correction": 0.010026681100274765,
+        "acceleration": 0.007352270226796961
+      }
+    },
+    {
+      "dataset": "energy",
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_points": 640,
+      "absolute": {
+        "point": -0.1790594152640551,
+        "ci_low": -0.19961667921746765,
+        "ci_high": -0.1604418402227176,
+        "bias_correction": -0.011280066443693096,
+        "acceleration": -0.008732492600685903
+      },
+      "relative": {
+        "point": -0.4739268848720706,
+        "ci_low": -0.5102674781926398,
+        "ci_high": -0.43163630320350715,
+        "bias_correction": 0.016293804724859116,
+        "acceleration": 0.01170570742033772
+      }
+    },
+    {
+      "dataset": "kin8nm",
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_points": 6826,
+      "absolute": {
+        "point": 0.01592916301911558,
+        "ci_low": 0.014956512855353744,
+        "ci_high": 0.01693283213886924,
+        "bias_correction": -0.016293804724859254,
+        "acceleration": 0.0011834620499862596
+      },
+      "relative": {
+        "point": 0.39707344247576554,
+        "ci_low": 0.368129692038738,
+        "ci_high": 0.4258260404148426,
+        "bias_correction": -0.020054370352950636,
+        "acceleration": -0.0007806143176049686
+      }
+    },
+    {
+      "dataset": "naval",
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_points": 9945,
+      "absolute": {
+        "point": -2.582619864096016e-05,
+        "ci_low": -3.08749062955814e-05,
+        "ci_high": -2.0753086204218683e-05,
+        "bias_correction": 0.017547298372150792,
+        "acceleration": 0.0008250161221808158
+      },
+      "relative": {
+        "point": -0.16696166627312065,
+        "ci_low": -0.1960329803137183,
+        "ci_high": -0.1358375576250994,
+        "bias_correction": -0.0012533144654325557,
+        "acceleration": 0.00506547749654746
+      }
+    },
+    {
+      "dataset": "power_plant",
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_points": 7973,
+      "absolute": {
+        "point": -0.5948523604037321,
+        "ci_low": -0.6238023046785834,
+        "ci_high": -0.5669494549185402,
+        "bias_correction": -0.058939871966069105,
+        "acceleration": -0.0020828132737730288
+      },
+      "relative": {
+        "point": -0.28741856062268795,
+        "ci_low": -0.2990402324904521,
+        "ci_high": -0.27569813460131515,
+        "bias_correction": -0.02883021851774051,
+        "acceleration": 0.0021290149999255025
+      }
+    },
+    {
+      "dataset": "protein",
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_points": 38108,
+      "absolute": {
+        "point": -0.13683103395783802,
+        "ci_low": -0.14984745450572445,
+        "ci_high": -0.12275079702768851,
+        "bias_correction": 0.0401168101849681,
+        "acceleration": 5.393429007002311e-05
+      },
+      "relative": {
+        "point": -0.08027197416236051,
+        "ci_low": -0.08756359112751963,
+        "ci_high": -0.07205677761928585,
+        "bias_correction": 0.05893987196606896,
+        "acceleration": 0.0004729564727343529
+      }
+    },
+    {
+      "dataset": "wine",
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_points": 5414,
+      "absolute": {
+        "point": -0.09785034194177827,
+        "ci_low": -0.10330740511440173,
+        "ci_high": -0.09192672167543123,
+        "bias_correction": 0.010026681100274765,
+        "acceleration": -0.0007389104423621198
+      },
+      "relative": {
+        "point": -0.2605017429523412,
+        "ci_low": -0.2750432113164531,
+        "ci_high": -0.24490548565467654,
+        "bias_correction": 0.02506890825871106,
+        "acceleration": 0.002156557562791907
+      }
+    },
+    {
+      "dataset": "yacht",
+      "pair": "treeffuser_score_flex_sde vs card",
+      "space_a": "treeffuser_score_flex_sde",
+      "space_b": "card",
+      "n_points": 256,
+      "absolute": {
+        "point": -0.7333866449893309,
+        "ci_low": -0.9098371024743472,
+        "ci_high": -0.6080943441042855,
+        "bias_correction": -0.04764395595447656,
+        "acceleration": -0.033628789073355606
+      },
+      "relative": {
+        "point": -0.644954984343765,
+        "ci_low": -0.6937754846230435,
+        "ci_high": -0.5671858123368058,
+        "bias_correction": 0.018800819591187533,
+        "acceleration": 0.040335820425981536
+      }
+    }
+  ],
+  "fold_spread": [
+    {
+      "dataset": "california_housing",
+      "space": "card",
+      "n_folds": 5,
+      "crps_mean": 0.2453135339476935,
+      "crps_fold_sd": 0.0036848496175185246,
+      "crps_fold_se": 0.0016479148463271042
+    },
+    {
+      "dataset": "california_housing",
+      "space": "catboost_uncertainty",
+      "n_folds": 5,
+      "crps_mean": 0.23691988010412782,
+      "crps_fold_sd": 0.006128314168641836,
+      "crps_fold_se": 0.002740665413711651
+    },
+    {
+      "dataset": "california_housing",
+      "space": "deep_ensemble",
+      "n_folds": 5,
+      "crps_mean": 0.23558415398982166,
+      "crps_fold_sd": 0.003710403574061048,
+      "crps_fold_se": 0.0016593429231117356
+    },
+    {
+      "dataset": "california_housing",
+      "space": "ibug",
+      "n_folds": 5,
+      "crps_mean": 0.22191416771225292,
+      "crps_fold_sd": 0.005288230674787401,
+      "crps_fold_se": 0.0023649686539048424
+    },
+    {
+      "dataset": "california_housing",
+      "space": "ngboost",
+      "n_folds": 5,
+      "crps_mean": 0.2424367119420492,
+      "crps_fold_sd": 0.0017281960726883425,
+      "crps_fold_se": 0.0007728727793958603
+    },
+    {
+      "dataset": "california_housing",
+      "space": "qreg_lightgbm",
+      "n_folds": 5,
+      "crps_mean": 0.2087611429882815,
+      "crps_fold_sd": 0.005755768540993337,
+      "crps_fold_se": 0.002574057944083177
+    },
+    {
+      "dataset": "california_housing",
+      "space": "quantile_forest",
+      "n_folds": 5,
+      "crps_mean": 0.22214646507130134,
+      "crps_fold_sd": 0.0038528481010876373,
+      "crps_fold_se": 0.0017230460522025875
+    },
+    {
+      "dataset": "california_housing",
+      "space": "treeffuser_fm",
+      "n_folds": 5,
+      "crps_mean": 0.2051040278656758,
+      "crps_fold_sd": 0.005319299704490091,
+      "crps_fold_se": 0.002378863146386877
+    },
+    {
+      "dataset": "california_housing",
+      "space": "treeffuser_published",
+      "n_folds": 5,
+      "crps_mean": 0.20030183068221424,
+      "crps_fold_sd": 0.004024960034022415,
+      "crps_fold_se": 0.0018000168485587972
+    },
+    {
+      "dataset": "california_housing",
+      "space": "treeffuser_score_flex_sde",
+      "n_folds": 5,
+      "crps_mean": 0.19043480743741042,
+      "crps_fold_sd": 0.003981477402210664,
+      "crps_fold_se": 0.001780570824444463
+    },
+    {
+      "dataset": "concrete",
+      "space": "card",
+      "n_folds": 5,
+      "crps_mean": 3.3668637473397878,
+      "crps_fold_sd": 0.2334188157687987,
+      "crps_fold_se": 0.10438806785730674
+    },
+    {
+      "dataset": "concrete",
+      "space": "catboost_uncertainty",
+      "n_folds": 5,
+      "crps_mean": 2.558009763868113,
+      "crps_fold_sd": 0.3510466600936,
+      "crps_fold_se": 0.15699283904871048
+    },
+    {
+      "dataset": "concrete",
+      "space": "deep_ensemble",
+      "n_folds": 5,
+      "crps_mean": 3.113596072871863,
+      "crps_fold_sd": 0.2608998426850473,
+      "crps_fold_se": 0.11667795671255339
+    },
+    {
+      "dataset": "concrete",
+      "space": "ibug",
+      "n_folds": 5,
+      "crps_mean": 2.9812697164830677,
+      "crps_fold_sd": 0.26985902714620913,
+      "crps_fold_se": 0.12068462580817693
+    },
+    {
+      "dataset": "concrete",
+      "space": "ngboost",
+      "n_folds": 5,
+      "crps_mean": 2.645623767330784,
+      "crps_fold_sd": 0.15227143722600575,
+      "crps_fold_se": 0.06809785693378817
+    },
+    {
+      "dataset": "concrete",
+      "space": "qreg_lightgbm",
+      "n_folds": 5,
+      "crps_mean": 2.2068034602429116,
+      "crps_fold_sd": 0.24401104887335215,
+      "crps_fold_se": 0.10912505850836778
+    },
+    {
+      "dataset": "concrete",
+      "space": "quantile_forest",
+      "n_folds": 5,
+      "crps_mean": 2.5462479712338446,
+      "crps_fold_sd": 0.1394592451641724,
+      "crps_fold_se": 0.06236807045557966
+    },
+    {
+      "dataset": "concrete",
+      "space": "treeffuser_fm",
+      "n_folds": 5,
+      "crps_mean": 2.1824684864224424,
+      "crps_fold_sd": 0.18174404047071752,
+      "crps_fold_se": 0.08127840579959944
+    },
+    {
+      "dataset": "concrete",
+      "space": "treeffuser_published",
+      "n_folds": 5,
+      "crps_mean": 2.7126462736047774,
+      "crps_fold_sd": 0.41261600140948707,
+      "crps_fold_se": 0.18452748555115242
+    },
+    {
+      "dataset": "concrete",
+      "space": "treeffuser_score_flex_sde",
+      "n_folds": 5,
+      "crps_mean": 2.270201078225324,
+      "crps_fold_sd": 0.30142889809050527,
+      "crps_fold_se": 0.13480310130264525
+    },
+    {
+      "dataset": "diabetes",
+      "space": "card",
+      "n_folds": 5,
+      "crps_mean": 36.828930818613124,
+      "crps_fold_sd": 2.3924545279000036,
+      "crps_fold_se": 1.069938191492315
+    },
+    {
+      "dataset": "diabetes",
+      "space": "catboost_uncertainty",
+      "n_folds": 5,
+      "crps_mean": 32.5726800477388,
+      "crps_fold_sd": 2.35808054550485,
+      "crps_fold_se": 1.0545656792337261
+    },
+    {
+      "dataset": "diabetes",
+      "space": "deep_ensemble",
+      "n_folds": 5,
+      "crps_mean": 31.25059809293574,
+      "crps_fold_sd": 3.4414865769085594,
+      "crps_fold_se": 1.5390795859241193
+    },
+    {
+      "dataset": "diabetes",
+      "space": "ibug",
+      "n_folds": 5,
+      "crps_mean": 33.860341992780455,
+      "crps_fold_sd": 3.099277009814347,
+      "crps_fold_se": 1.3860388150094325
+    },
+    {
+      "dataset": "diabetes",
+      "space": "ngboost",
+      "n_folds": 5,
+      "crps_mean": 34.09852095939466,
+      "crps_fold_sd": 3.8893801274360844,
+      "crps_fold_se": 1.7393836710567758
+    },
+    {
+      "dataset": "diabetes",
+      "space": "qreg_lightgbm",
+      "n_folds": 5,
+      "crps_mean": 32.851834869007725,
+      "crps_fold_sd": 2.730405912479474,
+      "crps_fold_se": 1.2210746452942889
+    },
+    {
+      "dataset": "diabetes",
+      "space": "quantile_forest",
+      "n_folds": 5,
+      "crps_mean": 31.539900883354978,
+      "crps_fold_sd": 2.6959389232196234,
+      "crps_fold_se": 1.2056605391013326
+    },
+    {
+      "dataset": "diabetes",
+      "space": "treeffuser_fm",
+      "n_folds": 5,
+      "crps_mean": 34.54573097952431,
+      "crps_fold_sd": 3.218939572815503,
+      "crps_fold_se": 1.4395535400559196
+    },
+    {
+      "dataset": "diabetes",
+      "space": "treeffuser_published",
+      "n_folds": 5,
+      "crps_mean": 36.0369715098835,
+      "crps_fold_sd": 6.675446111865154,
+      "crps_fold_se": 2.9853502572534296
+    },
+    {
+      "dataset": "diabetes",
+      "space": "treeffuser_score_flex_sde",
+      "n_folds": 5,
+      "crps_mean": 33.97720521902353,
+      "crps_fold_sd": 3.5812506742805095,
+      "crps_fold_se": 1.6015839904316354
+    },
+    {
+      "dataset": "energy",
+      "space": "card",
+      "n_folds": 5,
+      "crps_mean": 0.3778207590992005,
+      "crps_fold_sd": 0.047072884022931805,
+      "crps_fold_se": 0.021051633714447855
+    },
+    {
+      "dataset": "energy",
+      "space": "catboost_uncertainty",
+      "n_folds": 5,
+      "crps_mean": 0.3052609491569367,
+      "crps_fold_sd": 0.047145113921928154,
+      "crps_fold_se": 0.021083935907280613
+    },
+    {
+      "dataset": "energy",
+      "space": "deep_ensemble",
+      "n_folds": 5,
+      "crps_mean": 0.6263767719689384,
+      "crps_fold_sd": 0.13174950037487035,
+      "crps_fold_se": 0.05892016776796882
+    },
+    {
+      "dataset": "energy",
+      "space": "ibug",
+      "n_folds": 5,
+      "crps_mean": 0.32585680625000013,
+      "crps_fold_sd": 0.07817760732797957,
+      "crps_fold_se": 0.0349620888607296
+    },
+    {
+      "dataset": "energy",
+      "space": "ngboost",
+      "n_folds": 5,
+      "crps_mean": 0.22877005856853141,
+      "crps_fold_sd": 0.021904115309206496,
+      "crps_fold_se": 0.00979581816367591
+    },
+    {
+      "dataset": "energy",
+      "space": "qreg_lightgbm",
+      "n_folds": 5,
+      "crps_mean": 0.2364177717298263,
+      "crps_fold_sd": 0.02211554510012053,
+      "crps_fold_se": 0.00989037244066638
+    },
+    {
+      "dataset": "energy",
+      "space": "quantile_forest",
+      "n_folds": 5,
+      "crps_mean": 0.26870969251051074,
+      "crps_fold_sd": 0.01974669231610961,
+      "crps_fold_se": 0.00883098926991877
+    },
+    {
+      "dataset": "energy",
+      "space": "treeffuser_fm",
+      "n_folds": 5,
+      "crps_mean": 0.2138203836045253,
+      "crps_fold_sd": 0.018603185179855906,
+      "crps_fold_se": 0.00831959733203489
+    },
+    {
+      "dataset": "energy",
+      "space": "treeffuser_published",
+      "n_folds": 5,
+      "crps_mean": 0.23635438531787475,
+      "crps_fold_sd": 0.03097052741023261,
+      "crps_fold_se": 0.013850440917660125
+    },
+    {
+      "dataset": "energy",
+      "space": "treeffuser_score_flex_sde",
+      "n_folds": 5,
+      "crps_mean": 0.19876134347587887,
+      "crps_fold_sd": 0.009232667630124704,
+      "crps_fold_se": 0.004128974486924145
+    },
+    {
+      "dataset": "kin8nm",
+      "space": "card",
+      "n_folds": 5,
+      "crps_mean": 0.04011641501996914,
+      "crps_fold_sd": 0.0013019051304795244,
+      "crps_fold_se": 0.00058222967440159
+    },
+    {
+      "dataset": "kin8nm",
+      "space": "catboost_uncertainty",
+      "n_folds": 5,
+      "crps_mean": 0.06984716581396783,
+      "crps_fold_sd": 0.0017993608495172671,
+      "crps_fold_se": 0.0008046986351144757
+    },
+    {
+      "dataset": "kin8nm",
+      "space": "deep_ensemble",
+      "n_folds": 5,
+      "crps_mean": 0.03667645955533993,
+      "crps_fold_sd": 0.0009515856317405977,
+      "crps_fold_se": 0.0004255620317968116
+    },
+    {
+      "dataset": "kin8nm",
+      "space": "ibug",
+      "n_folds": 5,
+      "crps_mean": 0.07189639029699295,
+      "crps_fold_sd": 0.000997865604862239,
+      "crps_fold_se": 0.00044625906497618216
+    },
+    {
+      "dataset": "kin8nm",
+      "space": "ngboost",
+      "n_folds": 5,
+      "crps_mean": 0.09325822038047589,
+      "crps_fold_sd": 0.002410665136851535,
+      "crps_fold_se": 0.0010780822233977731
+    },
+    {
+      "dataset": "kin8nm",
+      "space": "qreg_lightgbm",
+      "n_folds": 5,
+      "crps_mean": 0.062496340654718076,
+      "crps_fold_sd": 0.0009896887898007659,
+      "crps_fold_se": 0.0004426022821128026
+    },
+    {
+      "dataset": "kin8nm",
+      "space": "quantile_forest",
+      "n_folds": 5,
+      "crps_mean": 0.07613185045049178,
+      "crps_fold_sd": 0.0011743773452907898,
+      "crps_fold_se": 0.0005251975150611897
+    },
+    {
+      "dataset": "kin8nm",
+      "space": "treeffuser_fm",
+      "n_folds": 5,
+      "crps_mean": 0.05864497004865153,
+      "crps_fold_sd": 0.0014182302626416167,
+      "crps_fold_se": 0.000634251855002807
+    },
+    {
+      "dataset": "kin8nm",
+      "space": "treeffuser_published",
+      "n_folds": 5,
+      "crps_mean": 0.06519575509231967,
+      "crps_fold_sd": 0.002191221778971424,
+      "crps_fold_se": 0.0009799441703116246
+    },
+    {
+      "dataset": "kin8nm",
+      "space": "treeffuser_score_flex_sde",
+      "n_folds": 5,
+      "crps_mean": 0.05604557801573358,
+      "crps_fold_sd": 0.0014826531855495128,
+      "crps_fold_se": 0.0006630626619890639
+    },
+    {
+      "dataset": "naval",
+      "space": "card",
+      "n_folds": 5,
+      "crps_mean": 0.00015468340249071233,
+      "crps_fold_sd": 9.161466876007406e-06,
+      "crps_fold_se": 4.097132541673039e-06
+    },
+    {
+      "dataset": "naval",
+      "space": "catboost_uncertainty",
+      "n_folds": 5,
+      "crps_mean": 0.00033663803793896295,
+      "crps_fold_sd": 2.0168229824326637e-05,
+      "crps_fold_se": 9.0195065746066e-06
+    },
+    {
+      "dataset": "naval",
+      "space": "deep_ensemble",
+      "n_folds": 5,
+      "crps_mean": 0.0002845107867291313,
+      "crps_fold_sd": 4.6753264198187725e-05,
+      "crps_fold_se": 2.090869538343099e-05
+    },
+    {
+      "dataset": "naval",
+      "space": "ibug",
+      "n_folds": 5,
+      "crps_mean": 0.00037102005027651554,
+      "crps_fold_sd": 8.482728246481815e-06,
+      "crps_fold_se": 3.7935913987581855e-06
+    },
+    {
+      "dataset": "naval",
+      "space": "ngboost",
+      "n_folds": 5,
+      "crps_mean": 0.0004084203004447775,
+      "crps_fold_sd": 2.6171729555330553e-05,
+      "crps_fold_se": 1.170435327489189e-05
+    },
+    {
+      "dataset": "naval",
+      "space": "qreg_lightgbm",
+      "n_folds": 5,
+      "crps_mean": 0.0002774727330242757,
+      "crps_fold_sd": 1.6911332880476874e-05,
+      "crps_fold_se": 7.562977982174723e-06
+    },
+    {
+      "dataset": "naval",
+      "space": "quantile_forest",
+      "n_folds": 5,
+      "crps_mean": 0.00019882849684010073,
+      "crps_fold_sd": 7.809691323536707e-06,
+      "crps_fold_se": 3.492600136543676e-06
+    },
+    {
+      "dataset": "naval",
+      "space": "treeffuser_fm",
+      "n_folds": 5,
+      "crps_mean": 0.00022450373561226725,
+      "crps_fold_sd": 8.112481655535339e-06,
+      "crps_fold_se": 3.62801208959941e-06
+    },
+    {
+      "dataset": "naval",
+      "space": "treeffuser_published",
+      "n_folds": 5,
+      "crps_mean": 0.00016300994804208845,
+      "crps_fold_sd": 1.3289131509428462e-05,
+      "crps_fold_se": 5.9430802834032856e-06
+    },
+    {
+      "dataset": "naval",
+      "space": "treeffuser_score_flex_sde",
+      "n_folds": 5,
+      "crps_mean": 0.00012885720408630663,
+      "crps_fold_sd": 1.1487734611848716e-05,
+      "crps_fold_se": 5.137471099914178e-06
+    },
+    {
+      "dataset": "power_plant",
+      "space": "card",
+      "n_folds": 5,
+      "crps_mean": 2.069637948554836,
+      "crps_fold_sd": 0.0787252207168527,
+      "crps_fold_se": 0.03520698901331147
+    },
+    {
+      "dataset": "power_plant",
+      "space": "catboost_uncertainty",
+      "n_folds": 5,
+      "crps_mean": 1.935048663611317,
+      "crps_fold_sd": 0.15941496046094025,
+      "crps_fold_se": 0.07129253764422072
+    },
+    {
+      "dataset": "power_plant",
+      "space": "deep_ensemble",
+      "n_folds": 5,
+      "crps_mean": 2.0653923660389406,
+      "crps_fold_sd": 0.044562576314522755,
+      "crps_fold_se": 0.019928989978358985
+    },
+    {
+      "dataset": "power_plant",
+      "space": "ibug",
+      "n_folds": 5,
+      "crps_mean": 1.7650622891281178,
+      "crps_fold_sd": 0.029482404595871543,
+      "crps_fold_se": 0.013184932163304196
+    },
+    {
+      "dataset": "power_plant",
+      "space": "ngboost",
+      "n_folds": 5,
+      "crps_mean": 4.56119969970035,
+      "crps_fold_sd": 5.758671060558578,
+      "crps_fold_se": 2.5753559902939576
+    },
+    {
+      "dataset": "power_plant",
+      "space": "qreg_lightgbm",
+      "n_folds": 5,
+      "crps_mean": 1.5903081907660184,
+      "crps_fold_sd": 0.03367798559664669,
+      "crps_fold_se": 0.015061253027872161
+    },
+    {
+      "dataset": "power_plant",
+      "space": "quantile_forest",
+      "n_folds": 5,
+      "crps_mean": 1.5984831107090183,
+      "crps_fold_sd": 0.03838063445552056,
+      "crps_fold_se": 0.01716434153242292
+    },
+    {
+      "dataset": "power_plant",
+      "space": "treeffuser_fm",
+      "n_folds": 5,
+      "crps_mean": 1.5659569731139253,
+      "crps_fold_sd": 0.039810818129794506,
+      "crps_fold_se": 0.017803939115620313
+    },
+    {
+      "dataset": "power_plant",
+      "space": "treeffuser_published",
+      "n_folds": 5,
+      "crps_mean": 1.6295278324160463,
+      "crps_fold_sd": 0.07573355897354196,
+      "crps_fold_se": 0.0338690772085658
+    },
+    {
+      "dataset": "power_plant",
+      "space": "treeffuser_score_flex_sde",
+      "n_folds": 5,
+      "crps_mean": 1.4747855889893569,
+      "crps_fold_sd": 0.03305870691284261,
+      "crps_fold_se": 0.014784303181071656
+    },
+    {
+      "dataset": "protein",
+      "space": "card",
+      "n_folds": 5,
+      "crps_mean": 1.7045928596670534,
+      "crps_fold_sd": 0.036816921007759996,
+      "crps_fold_se": 0.01646502761911828
+    },
+    {
+      "dataset": "protein",
+      "space": "catboost_uncertainty",
+      "n_folds": 5,
+      "crps_mean": 2.0001344016733826,
+      "crps_fold_sd": 0.02427528111082399,
+      "crps_fold_se": 0.010856235747343809
+    },
+    {
+      "dataset": "protein",
+      "space": "deep_ensemble",
+      "n_folds": 5,
+      "crps_mean": 1.84538961319902,
+      "crps_fold_sd": 0.052071249197831,
+      "crps_fold_se": 0.023286970575936303
+    },
+    {
+      "dataset": "protein",
+      "space": "ibug",
+      "n_folds": 5,
+      "crps_mean": 1.7035637171079958,
+      "crps_fold_sd": 0.023334099934432088,
+      "crps_fold_se": 0.010435326729432707
+    },
+    {
+      "dataset": "protein",
+      "space": "ngboost",
+      "n_folds": 5,
+      "crps_mean": 2.2948560593707015,
+      "crps_fold_sd": 0.01680997117488526,
+      "crps_fold_se": 0.007517647649371089
+    },
+    {
+      "dataset": "protein",
+      "space": "qreg_lightgbm",
+      "n_folds": 5,
+      "crps_mean": 1.6824033825597369,
+      "crps_fold_sd": 0.01060831272860648,
+      "crps_fold_se": 0.004744181677548073
+    },
+    {
+      "dataset": "protein",
+      "space": "quantile_forest",
+      "n_folds": 5,
+      "crps_mean": 1.3990601074416609,
+      "crps_fold_sd": 0.0153237476524771,
+      "crps_fold_se": 0.006852988284198324
+    },
+    {
+      "dataset": "protein",
+      "space": "treeffuser_fm",
+      "n_folds": 5,
+      "crps_mean": 1.7833819900496775,
+      "crps_fold_sd": 0.021265282861534836,
+      "crps_fold_se": 0.009510123607830628
+    },
+    {
+      "dataset": "protein",
+      "space": "treeffuser_published",
+      "n_folds": 5,
+      "crps_mean": 1.7036358533703733,
+      "crps_fold_sd": 0.013674937334567611,
+      "crps_fold_se": 0.006115617893628592
+    },
+    {
+      "dataset": "protein",
+      "space": "treeffuser_score_flex_sde",
+      "n_folds": 5,
+      "crps_mean": 1.5677618255179948,
+      "crps_fold_sd": 0.017675355810634525,
+      "crps_fold_se": 0.00790465942381494
+    },
+    {
+      "dataset": "wine",
+      "space": "card",
+      "n_folds": 5,
+      "crps_mean": 0.3756225998760454,
+      "crps_fold_sd": 0.006374678111863848,
+      "crps_fold_se": 0.0028508427185615142
+    },
+    {
+      "dataset": "wine",
+      "space": "catboost_uncertainty",
+      "n_folds": 5,
+      "crps_mean": 0.3715118909042359,
+      "crps_fold_sd": 0.004518353880553298,
+      "crps_fold_se": 0.002020669284663428
+    },
+    {
+      "dataset": "wine",
+      "space": "deep_ensemble",
+      "n_folds": 5,
+      "crps_mean": 0.3633060228273337,
+      "crps_fold_sd": 0.005126947848860386,
+      "crps_fold_se": 0.002292840781429628
+    },
+    {
+      "dataset": "wine",
+      "space": "ibug",
+      "n_folds": 5,
+      "crps_mean": 0.3223332670083615,
+      "crps_fold_sd": 0.0028538103251698017,
+      "crps_fold_se": 0.0012762627763940912
+    },
+    {
+      "dataset": "wine",
+      "space": "ngboost",
+      "n_folds": 5,
+      "crps_mean": 0.37266607613153147,
+      "crps_fold_sd": 0.004153521056125191,
+      "crps_fold_se": 0.001857511085494529
+    },
+    {
+      "dataset": "wine",
+      "space": "qreg_lightgbm",
+      "n_folds": 5,
+      "crps_mean": 0.3192380657905214,
+      "crps_fold_sd": 0.004459321747876991,
+      "crps_fold_se": 0.001994269312359226
+    },
+    {
+      "dataset": "wine",
+      "space": "quantile_forest",
+      "n_folds": 5,
+      "crps_mean": 0.24649280425896963,
+      "crps_fold_sd": 0.0027448369987185723,
+      "crps_fold_se": 0.001227528423258246
+    },
+    {
+      "dataset": "wine",
+      "space": "treeffuser_fm",
+      "n_folds": 5,
+      "crps_mean": 0.31731235588445,
+      "crps_fold_sd": 0.003964299367222671,
+      "crps_fold_se": 0.0017728885736538586
+    },
+    {
+      "dataset": "wine",
+      "space": "treeffuser_published",
+      "n_folds": 5,
+      "crps_mean": 0.29416527704257783,
+      "crps_fold_sd": 0.008719128371205677,
+      "crps_fold_se": 0.0038993127485125825
+    },
+    {
+      "dataset": "wine",
+      "space": "treeffuser_score_flex_sde",
+      "n_folds": 5,
+      "crps_mean": 0.2777722578972858,
+      "crps_fold_sd": 0.006665302941473946,
+      "crps_fold_se": 0.002980814093553009
+    },
+    {
+      "dataset": "yacht",
+      "space": "card",
+      "n_folds": 5,
+      "crps_mean": 1.1371129158842046,
+      "crps_fold_sd": 0.3610229179024989,
+      "crps_fold_se": 0.16145435717306267
+    },
+    {
+      "dataset": "yacht",
+      "space": "catboost_uncertainty",
+      "n_folds": 5,
+      "crps_mean": 0.4570125599040752,
+      "crps_fold_sd": 0.09683135934737629,
+      "crps_fold_se": 0.04330430037088861
+    },
+    {
+      "dataset": "yacht",
+      "space": "deep_ensemble",
+      "n_folds": 5,
+      "crps_mean": 0.6878604083146204,
+      "crps_fold_sd": 0.17018171022119605,
+      "crps_fold_se": 0.07610757451635303
+    },
+    {
+      "dataset": "yacht",
+      "space": "ibug",
+      "n_folds": 5,
+      "crps_mean": 0.49735316397058843,
+      "crps_fold_sd": 0.12592888618192832,
+      "crps_fold_se": 0.056317109966725135
+    },
+    {
+      "dataset": "yacht",
+      "space": "ngboost",
+      "n_folds": 5,
+      "crps_mean": 0.3500477708725877,
+      "crps_fold_sd": 0.1186717460930008,
+      "crps_fold_se": 0.05307161825450897
+    },
+    {
+      "dataset": "yacht",
+      "space": "qreg_lightgbm",
+      "n_folds": 5,
+      "crps_mean": 1.0906701604127367,
+      "crps_fold_sd": 0.19072686905218816,
+      "crps_fold_se": 0.08529564886727872
+    },
+    {
+      "dataset": "yacht",
+      "space": "quantile_forest",
+      "n_folds": 5,
+      "crps_mean": 0.46265026578095886,
+      "crps_fold_sd": 0.0971925550936069,
+      "crps_fold_se": 0.04346583201923969
+    },
+    {
+      "dataset": "yacht",
+      "space": "treeffuser_fm",
+      "n_folds": 5,
+      "crps_mean": 0.2788064830246982,
+      "crps_fold_sd": 0.09458072089219269,
+      "crps_fold_se": 0.04229778425517548
+    },
+    {
+      "dataset": "yacht",
+      "space": "treeffuser_published",
+      "n_folds": 5,
+      "crps_mean": 0.4473553420597291,
+      "crps_fold_sd": 0.07122640259978273,
+      "crps_fold_se": 0.03185341560117638
+    },
+    {
+      "dataset": "yacht",
+      "space": "treeffuser_score_flex_sde",
+      "n_folds": 5,
+      "crps_mean": 0.4037262743641013,
+      "crps_fold_sd": 0.2789402157594527,
+      "crps_fold_se": 0.12474585681931888
+    }
+  ]
+}

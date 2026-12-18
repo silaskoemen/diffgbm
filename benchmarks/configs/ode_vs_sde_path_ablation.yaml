@@ -82,6 +82,12 @@ variants:
       flow_path: linear
       noise_features: raw_time
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       n_repeats: 30
       n_estimators: 3000
@@ -94,6 +100,12 @@ variants:
       flow_path: trig
       noise_features: raw_time
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       n_repeats: 30
       n_estimators: 3000
@@ -106,6 +118,12 @@ variants:
       flow_path: vp
       noise_features: raw_time
       residualize: mean
+      extra_residualizer_params:
+        n_estimators: 100
+        learning_rate: 0.05
+        max_depth: 6
+        num_leaves: 31
+        min_child_samples: 20
       residualize_k_folds: 5
       n_repeats: 30
       n_estimators: 3000

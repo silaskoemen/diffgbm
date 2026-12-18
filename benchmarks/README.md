@@ -196,8 +196,9 @@ Two secondary findings worth recording:
 
 Recommendation: pair the new winning combo with `extra_residualizer_params` set to the
 C configuration when targeting real tabular data; keep A defaults for synthetic
-diagnostics. The library defaults remain unchanged (residualizer-A) for backward
-compatibility.
+diagnostics. The library defaults remained residualizer-A at the time of this sweep;
+they were switched to residualizer-C on 2026-12-11. Configs that relied on the old
+default now spell out the A parameters, so they still reproduce these results.
 
 ### 2026-05-12 Residualizer early-stopping sweep — ES helps as auto-tuner, not as a peak-quality lever
 

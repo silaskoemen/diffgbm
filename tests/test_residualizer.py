@@ -186,6 +186,22 @@ def test_conditional_residualizer_requires_enough_rows():
         residualizer.fit(X, y)
 
 
+def test_residualizer_default_capacity_and_partial_override():
+    expected = {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "num_leaves": 63,
+        "min_child_samples": 10,
+    }
+    default = ConditionalResidualizer("mean")._model_params()
+    assert {key: default[key] for key in expected} == expected
+    assert default["early_stopping_rounds"] is None
+
+    overridden = ConditionalResidualizer("mean", extra_params={"num_leaves": 7})._model_params()
+    assert {key: overridden[key] for key in expected} == {**expected, "num_leaves": 7}
+
+
 def test_residualizer_early_stopping_size_gate_falls_back_with_warning():
     """When the dataset is too small for a 50-row inner val, the residualizer should
     warn and fall back to the high-capacity defaults rather than running early stopping

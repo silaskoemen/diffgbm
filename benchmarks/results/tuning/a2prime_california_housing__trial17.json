@@ -1,0 +1,17 @@
+{
+  "learning_rate": 0.032260678895180084,
+  "log_sigma_p_mean": -1.4388796791897454,
+  "log_sigma_p_std": 0.6944332273204666,
+  "loss_weighting": "min_snr",
+  "max_bin": 4095,
+  "max_depth": -1,
+  "min_child_samples": 42,
+  "min_snr_gamma": 4.173631890931553,
+  "n_estimators": 2057,
+  "noise_features": "raw_time_log_std",
+  "num_leaves": 83,
+  "residualize": "off",
+  "score_parameterization": "edm",
+  "subsample": 0.7142257941391204,
+  "t_sampling": "log_sigma_normal"
+}

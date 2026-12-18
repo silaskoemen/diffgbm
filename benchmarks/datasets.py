@@ -19,6 +19,19 @@ class DatasetBundle:
     y_train: Float[np.ndarray, "train y_dim"]
     X_test: Float[np.ndarray, "test x_dim"]
     y_test: Float[np.ndarray, "test y_dim"]
+    # Grouping key per row, for datasets whose rows are not independent (e.g. many
+    # CT slices from one patient). Carried alongside the design matrix and never
+    # inside it: it identifies rows, it does not describe them. `None` means the
+    # rows are exchangeable and a random split is appropriate.
+    groups_train: np.ndarray | None = None
+    groups_test: np.ndarray | None = None
+
+    @property
+    def groups(self) -> np.ndarray | None:
+        """Group vector over the concatenated (train, test) rows, or None."""
+        if self.groups_train is None or self.groups_test is None:
+            return None
+        return np.concatenate([self.groups_train, self.groups_test], axis=0)
 
 
 def make_dataset(
@@ -165,21 +178,30 @@ def _split_real_dataset(
     n_train: int,
     n_test: int,
     seed: int,
+    groups: np.ndarray | None = None,
 ) -> DatasetBundle:
     n_total = n_train + n_test
     if n_total > X.shape[0]:
         raise ValueError(f"Dataset {name!r} has {X.shape[0]} rows, but {n_total} were requested.")
+    if groups is not None and groups.shape[0] != X.shape[0]:
+        raise ValueError(f"Dataset {name!r}: groups has {groups.shape[0]} rows, X has {X.shape[0]}.")
 
     rng = np.random.default_rng(seed)
     idx = rng.permutation(X.shape[0])[:n_total]
     X = X[idx]
     y = y[idx]
+    # Subsetting takes a random slice of rows, so a group may arrive partially
+    # sampled. That is fine: grouping constrains which fold rows land in, and is
+    # applied to whatever rows survive the cap.
+    groups = None if groups is None else groups[idx]
     return DatasetBundle(
         name=name,
         X_train=X[:n_train],
         y_train=y[:n_train],
         X_test=X[n_train:],
         y_test=y[n_train:],
+        groups_train=None if groups is None else groups[:n_train],
+        groups_test=None if groups is None else groups[n_train:],
     )
 
 
@@ -279,15 +301,20 @@ def _protein(n_train: int, n_test: int, seed: int) -> DatasetBundle:
 
 def _ct_slices(n_train: int, n_test: int, seed: int) -> DatasetBundle:
     # ~53.5k rows, 384 numeric features, target = relative axial location.
-    # The leading `patientId` column is an identifier, not a feature, and is
-    # dropped to avoid leakage.
+    # The leading `patientId` column is an identifier, not a feature, so it stays
+    # out of X. It is retained as the group vector: consecutive slices from one
+    # patient are near-duplicates, so a split that puts a patient on both sides of
+    # the train/test boundary measures within-patient interpolation rather than
+    # generalization to an unseen patient.
     data = fetch_openml(data_id=46300, as_frame=True, parser="auto")
     features = data.data
+    groups = None
     if "patientId" in features.columns:
+        groups = features["patientId"].to_numpy()
         features = features.drop(columns=["patientId"])
     X = features.to_numpy(dtype=np.float64)
     y = data.target.to_numpy(dtype=np.float64).reshape(-1, 1)
-    return _split_real_dataset(name="ct_slices", X=X, y=y, n_train=n_train, n_test=n_test, seed=seed)
+    return _split_real_dataset(name="ct_slices", X=X, y=y, n_train=n_train, n_test=n_test, seed=seed, groups=groups)
 
 
 REAL_DATASETS = {
